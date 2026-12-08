@@ -1,0 +1,69 @@
+<div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <img src="/logo.png" alt="Logo" class="max-w-80 max-h-80 mt-5">
+    </div>
+  </div>
+  <div class="mt-6">
+    <h2 class="text-xlfont-bold text-center">ANEXO B</h2>
+    <h1 class="text-2xlfont-bold text-center">DECLARAÇÃO DE FILIAÇÃO À ENTIDADE DE TIRO E CAÇA</h1>
+    <p class="text-sm text-center text-gray-600">(Inciso XVII do art. 2º do Decreto nº 11.615/2023)</p>
+  </div>
+  <div class="mt-4 border-t border-gray-300 pt-4">
+    <h3 class="font-semibold text-center">Dados da Entidade de Tiro de Vinculação</h3>
+  </div>
+  <table class="w-full border-collapse border border-gray-400 text-sm mt-2">
+    <tbody>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>Entidade:</strong> Clube de Tiro Interarmas</h5></td>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>CNPJ:</strong> 11.371.357/0001-00</h5></td>
+      </tr>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>CR:</strong> 66098</h5></td>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>Validade:</strong> 23/02/2030</h5></td>
+      </tr>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1" colspan="2"><h5><strong>Endereço:</strong> Alameda Nothmann,1203 Santa Cecília CEP 01216-001 São Paulo - SP</h5></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="mt-4 border-t border-gray-300 pt-4">
+    <h3 class="font-semibold text-center">Dados do Requerente</h3>
+  </div>
+  <table class="w-full border-collapse border border-gray-400 text-sm mt-2">
+    <tbody>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>Nome:</strong> <%= @partner.full_name %></h5></td>
+        <td class="border border-gray-400 px-2 py-1" colspan="2"><h5><strong>CPF:</strong> <%= @partner.cpf %></h5></td>
+      </tr>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>CR:</strong> <%= @partner.registry_certificate %></h5></td>
+        <td class="border border-gray-400 px-2 py-1" colspan="2"><h5><strong>Validade:</strong> <%= l(@partner.registry_certificate_expiration_date) if @partner.registry_certificate_expiration_date %></h5></td>
+      </tr>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1" colspan="3"><h5><strong>Endereço:</strong> <%= @partner.address %></h5></td>
+      </tr>
+      <tr>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>Filiação à Entidade de Tiro</strong></h5></td>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>Número:</strong> <%= @partner.filiation_number %></h5></td>
+        <td class="border border-gray-400 px-2 py-1"><h5><strong>Data:</strong> <%= l(@partner.first_filiation_date) if @partner.first_filiation_date %></h5></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="mt-6 text-justify">
+    O <strong>Clube de Tiro Interarmas</strong>, DECLARA para fim de comprovação de filiação, nos termos do contido no
+    inciso XVII do art. 2º do Decreto nº 11.615, de 21 de julho de 2023, e sob as penas da lei, que o
+    cidadã(o) <strong><%= @partner.full_name %></strong>, acima identificado, pertence aos quadros desta Entidade, conforme
+    os dados de filiação acima descritos.
+  </p>
+  <p class="mt-4 text-justify">Esta declaração tem validade de 90 dias.</p>
+
+  <p class="text-sm text-center mt-3">
+    São Paulo, <%= l(Date.current, format: :long) %>.
+  </p>
+  <%= render "events/signature", text_class: "uppercase" %>
+  <p class="text-xs text-center text-gray-600 border-t border-gray-300 mt-10 pt-2">
+    Al. Nothmann, 1.203 – Santa Cecília, São Paulo – SP CEP: 01216-001 Tel. (11) 3667-4434
+  </p>
+</div>
