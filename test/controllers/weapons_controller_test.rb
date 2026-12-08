@@ -199,4 +199,26 @@ class WeaponsControllerTest < ActionDispatch::IntegrationTest
       assert_select "[data-controller~='weapon-group'] select[name='weapon[#{field}]']", 1
     end
   end
+
+  test "new Voltar link ignores an unsafe return_to" do
+    get new_weapon_path(return_to: "javascript:alert(1)"), headers: MODERN_BROWSER
+
+    assert_select "a[href='/']", text: "Voltar"
+  end
+
+  test "new Voltar link uses a local return_to" do
+    get new_weapon_path(return_to: "/partners/1"), headers: MODERN_BROWSER
+
+    assert_select "a[href='/partners/1']", text: "Voltar"
+  end
+
+  test "partners new and events new Voltar links ignore an unsafe return_to" do
+    get new_partner_path(return_to: "javascript:alert(1)"), headers: MODERN_BROWSER
+    assert_select "a[href^='javascript']", 0
+    assert_select "a[href='/events/new?old_practice=true']", text: "Voltar"
+
+    get new_event_path(return_to: "javascript:alert(1)", partner_id: @partner.id), headers: MODERN_BROWSER
+    assert_select "a[href^='javascript']", 0
+    assert_select "a[href='/']", text: "Voltar"
+  end
 end

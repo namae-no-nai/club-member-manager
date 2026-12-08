@@ -132,7 +132,7 @@
 
       </div>
       <div class="mt-6 flex justify-between">
-        <%= link_to 'Voltar', params[:return_to] || root_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center transition-all" %>
+        <%= link_to 'Voltar', safe_return_path(params[:return_to], root_path), class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center transition-all" %>
         <%= form.submit "Registrar Arma", class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
       </div>
     <% end %>
