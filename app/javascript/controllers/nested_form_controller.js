@@ -4,8 +4,8 @@ export default class extends Controller {
   static outlets = [ "fingerprintNotice" ]
 
   connect() {
-    $('.select2').select2();
-    $('.select2.partner-select').on('change', (event) => {
+    $('select.select2').select2();
+    $('select.select2.partner-select').on('change', (event) => {
       this.updateWeapons(event);
 
       const customEvent = new CustomEvent("partner:changed", {
@@ -23,7 +23,7 @@ export default class extends Controller {
     const clonedContent = document.importNode(template.content, true);
     clonedContent.querySelector('select[name="practices[][weapon_id]"]').innerHTML = weaponSelect.innerHTML;
 		document.getElementById("weapons").appendChild(clonedContent);
-    $('.select2').select2();
+    $('select.select2').select2();
 	}
 
   updateWeapons(event) {

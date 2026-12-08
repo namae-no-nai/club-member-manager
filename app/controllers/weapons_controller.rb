@@ -36,6 +36,8 @@ class WeaponsController < ApplicationController
 
   def edit
     @weapon = Weapon.find params[:id]
+    @weapon.weapon_group = @weapon.suggested_weapon_group if @weapon.weapon_group.blank?
+    @group_autofilled = @weapon.weapon_group_changed?
     @partners = Partner.all
   end
 
@@ -81,7 +83,7 @@ class WeaponsController < ApplicationController
   def weapon_params
     params.require(:weapon).permit(
       :partner_id, :sigma, :serial_number, :weapon_type, :brand, :caliber,
-      :model, :action, :bore_type, :authorized_use,
+      :model, :action, :bore_type, :authorized_use, :weapon_group,
       :archived_at, :archived_reason
     )
   end

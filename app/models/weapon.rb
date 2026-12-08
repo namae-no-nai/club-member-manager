@@ -5,6 +5,10 @@ class Weapon < ApplicationRecord
     "outros"
   ].freeze
 
+  WEAPON_GROUPS = %w[ACLP ACRR ALRP ALRSP ALRR ALLP ALLR].freeze
+  RIMFIRE_SEMI_AUTO_CALIBER = ".22 LR".freeze
+  SEMI_AUTO_ACTION = "semi-automático".freeze
+
   enum :weapon_type, {
     pistola: 0,
     revolver: 1,
@@ -24,6 +28,8 @@ class Weapon < ApplicationRecord
 
   validates :partner_id, :sigma, :serial_number, :weapon_type, :brand, :caliber,
             :model, :action, :bore_type, :authorized_use, presence: true
+  validates :weapon_group, presence: true, on: :create
+  validates :weapon_group, inclusion: { in: WEAPON_GROUPS }, allow_blank: true
 
   has_many :events
   belongs_to :partner
@@ -48,7 +54,27 @@ class Weapon < ApplicationRecord
     "#{prefix}#{weapon_type.humanize} - #{caliber} - #{brand} - #{model}"
   end
 
+  def porte
+    return if weapon_type.blank?
+
+    weapon_type.in?(%w[pistola revolver]) ? "curta" : "longa"
+  end
+
+  def suggested_weapon_group
+    entry = WeaponCaliberCatalog.find(caliber: caliber, porte: porte, alma: bore_type)
+    return unless entry
+    return "ALRSP" if alrsp?(entry)
+
+    entry["grupo"]
+  end
+
   def self.suggested_actions
     SUGGESTED_ACTIONS
+  end
+
+  private
+
+  def alrsp?(entry)
+    entry["grupo"] == "ALRP" && caliber == RIMFIRE_SEMI_AUTO_CALIBER && action == SEMI_AUTO_ACTION
   end
 end

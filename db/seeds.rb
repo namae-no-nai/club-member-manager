@@ -26,7 +26,8 @@ unless Partner.exists?(registry_certificate: 66098)
     model: 'PT 100',
     action: 'semi-automático',
     bore_type: :raiada,
-    authorized_use: :permitido
+    authorized_use: :permitido,
+    weapon_group: 'ACRR'
   )
 
   puts "Created weapon for club: #{club_weapon.friendly_name}"
@@ -38,21 +39,21 @@ end
 weapon_configs = [
   # Partner 1 weapons
   [
-    { weapon_type: :pistola, brand: 'Glock', caliber: '9mm', model: 'G19', action: 'semi-automático', bore_type: :raiada, authorized_use: :permitido },
-    { weapon_type: :revolver, brand: 'Taurus', caliber: '.38 Special', model: '85', action: 'outros', bore_type: :raiada, authorized_use: :permitido },
-    { weapon_type: :carabina, brand: 'CBC', caliber: '.22 LR', model: '8022', action: 'semi-automático', bore_type: :raiada, authorized_use: :permitido }
+    { weapon_type: :pistola, brand: 'Glock', caliber: '9mm', model: 'G19', action: 'semi-automático', bore_type: :raiada, authorized_use: :permitido, weapon_group: 'ACRR' },
+    { weapon_type: :revolver, brand: 'Taurus', caliber: '.38 Special', model: '85', action: 'outros', bore_type: :raiada, authorized_use: :permitido, weapon_group: 'ACLP' },
+    { weapon_type: :carabina, brand: 'CBC', caliber: '.22 LR', model: '8022', action: 'semi-automático', bore_type: :raiada, authorized_use: :permitido, weapon_group: 'ALRSP' }
   ],
   # Partner 2 weapons
   [
-    { weapon_type: :pistola, brand: 'Taurus', caliber: '.380 ACP', model: 'PT 938', action: 'semi-automático', bore_type: :raiada, authorized_use: :restrito },
-    { weapon_type: :revolver, brand: 'Rossi', caliber: '.357 Magnum', model: 'R971', action: 'outros', bore_type: :raiada, authorized_use: :restrito },
-    { weapon_type: :espingarda, brand: 'Boito', caliber: '12', model: 'A680', action: 'repetição', bore_type: :lisa, authorized_use: :permitido }
+    { weapon_type: :pistola, brand: 'Taurus', caliber: '.380 ACP', model: 'PT 938', action: 'semi-automático', bore_type: :raiada, authorized_use: :restrito, weapon_group: 'ACLP' },
+    { weapon_type: :revolver, brand: 'Rossi', caliber: '.357 Magnum', model: 'R971', action: 'outros', bore_type: :raiada, authorized_use: :restrito, weapon_group: 'ACRR' },
+    { weapon_type: :espingarda, brand: 'Boito', caliber: '12', model: 'A680', action: 'repetição', bore_type: :lisa, authorized_use: :permitido, weapon_group: 'ALLP' }
   ],
   # Partner 3 weapons
   [
-    { weapon_type: :pistola, brand: 'IMBEL', caliber: '9mm', model: 'GC-MD1', action: 'semi-automático', bore_type: :raiada, authorized_use: :restrito },
-    { weapon_type: :carabina, brand: 'Rossi', caliber: '.44 Magnum', model: 'R92', action: 'repetição', bore_type: :raiada, authorized_use: :permitido },
-    { weapon_type: :espingarda, brand: 'CBC', caliber: '20', model: 'Standard', action: 'repetição', bore_type: :lisa, authorized_use: :permitido }
+    { weapon_type: :pistola, brand: 'IMBEL', caliber: '9mm', model: 'GC-MD1', action: 'semi-automático', bore_type: :raiada, authorized_use: :restrito, weapon_group: 'ACRR' },
+    { weapon_type: :carabina, brand: 'Rossi', caliber: '.44 Magnum', model: 'R92', action: 'repetição', bore_type: :raiada, authorized_use: :permitido, weapon_group: 'ALRR' },
+    { weapon_type: :espingarda, brand: 'CBC', caliber: '20', model: 'Standard', action: 'repetição', bore_type: :lisa, authorized_use: :permitido, weapon_group: 'ALLP' }
   ]
 ]
 
