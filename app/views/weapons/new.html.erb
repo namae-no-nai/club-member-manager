@@ -44,7 +44,7 @@
         <%= form.label :weapon_type, 'Tipo', class: "block text-sm font-medium text-gray-700" %>
         <%= form.select :weapon_type,
             Weapon.weapon_types.keys.map { |type| [type.humanize, type] },
-            { selected: form.object.bore_type.presence || 'pistola' },
+            { selected: form.object.weapon_type.presence || 'pistola' },
             class: "form-select w-full mt-1 p-2 border rounded-md" %>
       </div>
 
@@ -92,7 +92,7 @@
           <%= form.label :authorized_use, 'Arma de uso', class: "block text-sm font-medium text-gray-700" %>
           <%= form.select :authorized_use,
               Weapon.authorized_uses.keys.map { |type| [type.humanize, type] },
-              { selected: form.object.bore_type.presence || 'permitido' },
+              { selected: form.object.authorized_use.presence || 'permitido' },
               class: "form-select w-full mt-1 p-2 border rounded-md" %>
           </div>
 
