@@ -1,10 +1,10 @@
 <div class="flex justify-center items-center min-h-screen">
-  <div class="w-full max-w-2xl">
+  <div class="w-full max-w-6xl">
     <div class="text-center mb-6">
       <h1 class="text-3xl font-bold text-red-600">Editar Arma</h1>
     </div>
 
-    <%= form_with(model: @weapon, url: weapon_path(@weapon), method: :patch, local: true, data: { controller: 'credentials', action: "ajax:success->credentials#create ajax:error->credentials#error" }, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-lg mx-auto") do |form| %>
+    <%= form_with(model: @weapon, url: weapon_path(@weapon), method: :patch, local: true, data: { controller: 'credentials', action: "ajax:success->credentials#create ajax:error->credentials#error" }, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-6xl mx-auto") do |form| %>
       <%= hidden_field_tag :partner_id, params[:partner_id] if params[:partner_id].present? %>
       <% if @weapon.errors.any? %>
         <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
@@ -17,12 +17,21 @@
         </div>
       <% end %>
 
-      <div class="grid grid-cols-2 gap-4" data-controller="nested-form">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-controller="nested-form weapon-group" data-weapon-group-mode-value="edit" data-weapon-group-autofilled-value="<%= @group_autofilled ? "true" : "false" %>" data-weapon-group-catalog-value="<%= WeaponCaliberCatalog.as_json_for_form.to_json %>">
+<div class="flex flex-col gap-6">
+<fieldset id="weapon-section-socio" class="border border-gray-300 rounded-md p-4">
+<legend class="px-2 text-lg font-semibold text-gray-700">Sócio</legend>
+<div class="grid grid-cols-1 gap-4">
         <div>
           <%= form.label :partner_id, class: "block text-sm font-medium text-gray-700" %>
-          <%= form.collection_select :partner_id, @partners, :id, :friendly_name, {}, { prompt: "Selecione o CR do atirador", class: "form-select w-full mt-1 p-2 border rounded-md select2" } %>
+          <%= form.collection_select :partner_id, @partners, :id, :friendly_name, {}, { prompt: "Selecione o CR do atirador", class: "form-select w-full mt-1 p-2 border rounded-md select2", style: "width: 100%" } %>
         </div>
+</div>
+</fieldset>
 
+<fieldset id="weapon-section-identificacao" class="border border-gray-300 rounded-md p-4">
+<legend class="px-2 text-lg font-semibold text-gray-700">Identificação da arma</legend>
+<div class="grid grid-cols-1 gap-4">
         <div>
           <%= form.label :sigma, 'Sigma', class: "block text-sm font-medium text-gray-700" %>
           <%= form.text_field :sigma, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
@@ -34,26 +43,46 @@
         </div>
 
         <div>
-          <%= form.label :weapon_type, 'Tipo', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.select :weapon_type,
-              Weapon.weapon_types.keys.map { |type| [type.humanize, type] },
-              { selected: form.object.weapon_type },
-              class: "form-select w-full mt-1 p-2 border rounded-md" %>
-        </div>
-
-        <div>
           <%= form.label :brand, 'Marca', class: "block text-sm font-medium text-gray-700" %>
           <%= form.text_field :brand, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
         </div>
 
         <div>
-          <%= form.label :caliber, 'Calibre', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :caliber, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+          <%= form.label :model, 'Modelo', class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :model, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+        </div>
+</div>
+</fieldset>
+
+</div>
+<fieldset id="weapon-section-classificacao" class="border border-gray-300 rounded-md p-4">
+<legend class="px-2 text-lg font-semibold text-gray-700">Classificação</legend>
+<div class="grid grid-cols-1 gap-4">
+        <div>
+          <%= form.label :weapon_type, 'Tipo', class: "block text-sm font-medium text-gray-700" %>
+          <%= form.select :weapon_type,
+              Weapon.weapon_types.keys.map { |type| [type.humanize, type] },
+              { selected: form.object.weapon_type },
+              class: "form-select w-full mt-1 p-2 border rounded-md",
+              data: { weapon_group_target: "type", action: "change->weapon-group#typeOrBoreChanged" } %>
         </div>
 
         <div>
-          <%= form.label :model, 'Modelo', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :model, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+          <%= form.label :bore_type, 'Alma', class: "block text-sm font-medium text-gray-700" %>
+          <%= form.select :bore_type,
+              Weapon.bore_types.keys.map { |type| [type.humanize, type] },
+              { selected: form.object.bore_type },
+              class: "form-select w-full mt-1 p-2 border rounded-md",
+              data: { weapon_group_target: "bore", action: "change->weapon-group#typeOrBoreChanged" } %>
+        </div>
+
+        <div>
+          <%= form.label :caliber, 'Calibre', class: "block text-sm font-medium text-gray-700" %>
+          <%= form.select :caliber,
+              [form.object.caliber].compact_blank,
+              { include_blank: true },
+              class: "form-select w-full mt-1 p-2 border rounded-md caliber-select",
+              data: { weapon_group_target: "caliber" } %>
         </div>
 
         <div>
@@ -63,7 +92,8 @@
               { selected: form.object.action.in?(Weapon.suggested_actions) ? form.object.action : 'outros' },
               {
                 class: "form-select w-full mt-1 p-2 border rounded-md",
-                onchange: "handleActionChange(this.value)"
+                onchange: "handleActionChange(this.value)",
+                data: { weapon_group_target: "action", action: "change->weapon-group#inputChanged" }
               } %>
 
           <div id="custom_action_wrapper" style="<%= form.object.action.present? && !Weapon.suggested_actions.include?(form.object.action) ? '' : 'display: none;' %>" class="mt-2">
@@ -73,11 +103,14 @@
         </div>
 
         <div>
-          <%= form.label :bore_type, 'Tipo de alma', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.select :bore_type,
-              Weapon.bore_types.keys.map { |type| [type.humanize, type] },
-              { selected: form.object.bore_type },
-              class: "form-select w-full mt-1 p-2 border rounded-md" %>
+          <%= form.label :weapon_group, 'Grupo da arma', class: "block text-sm font-medium text-gray-700" %>
+          <%= form.select :weapon_group,
+              Weapon::WEAPON_GROUPS,
+              { include_blank: true },
+              class: "form-select w-full mt-1 p-2 border rounded-md",
+              data: { weapon_group_target: "group", action: "change->weapon-group#groupChanged" } %>
+          <% suggestion = @weapon.suggested_weapon_group %>
+          <p class="text-sm text-blue-700 mt-1" data-weapon-group-target="suggestion"><% if @group_autofilled %>Grupo preenchido automaticamente pela sugestão. Confira antes de salvar.<% elsif suggestion && suggestion != @weapon.weapon_group %>Sugestão: <%= suggestion %><% end %></p>
         </div>
 
         <div>
@@ -85,15 +118,16 @@
           <%= form.select :authorized_use,
               Weapon.authorized_uses.keys.map { |type| [type.humanize, type] },
               { selected: form.object.authorized_use },
-              class: "form-select w-full mt-1 p-2 border rounded-md" %>
+              class: "form-select w-full mt-1 p-2 border rounded-md",
+              data: { weapon_group_target: "use" } %>
         </div>
+</div>
+</fieldset>
 
-        <div class="mt-6 flex">
-          <%= form.submit "Salvar Alterações", class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
-        </div>
-        <div class="mt-6 flex justify-end">
-          <%= link_to 'Cancelar', params[:partner_id].present? ? partner_path(params[:partner_id]) : last_records_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center mr-5 transition-all" %>
-        </div>
+      </div>
+      <div class="mt-6 flex justify-between">
+        <%= link_to 'Cancelar', params[:partner_id].present? ? partner_path(params[:partner_id]) : last_records_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center transition-all" %>
+        <%= form.submit "Salvar Alterações", class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
       </div>
     <% end %>
   </div>

@@ -1,0 +1,1610 @@
+# Catálogo de calibres da tarefa 003 (grupo da arma). Carregado por WeaponCaliberCatalog.
+#
+# Fonte: "teste calibres(2).docx" (Portaria Conjunta C Ex/DG-PF, Anexos A a F).
+# Extraído das células das tabelas do documento. Os nomes e as energias estão copiados EXATAMENTE
+# como no documento, inclusive os erros de digitação.
+#
+# porte, alma, uso e grupo saem do anexo:
+#   A curta  lisa   permitido ACLP | B curta  raiada restrito ACRR
+#   C longa  raiada permitido ALRP | D longa  raiada restrito ALRR
+#   E longa  lisa   permitido ALLP | F longa  lisa   restrito ALLR
+#
+# ALRSP não aparece aqui: depende do funcionamento. É ".22 LR" do Anexo C (longa raiada) com
+# action "semi-automático".
+#
+# energia_media_joules: texto, como no documento (os Anexos E e F não têm energia).
+#
+# Contagem: A 18, B 29, C 25, D 129, E 25, F 4 (total 230).
+
+# Anexo A — ACLP
+- nome: ".25 ACP (6.35mm pistola)"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "86,30"
+- nome: ".22 Short"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "88,32"
+- nome: ".32 Short Colt"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "117,99"
+- nome: ".32 S&W (Revólver)"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "127,58"
+- nome: ".22 Long"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "128,86"
+- nome: ".25 NAA"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "151,70"
+- nome: ".22 LR"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "168,97"
+- nome: ".32 S&WL (Revólver)"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "177,17"
+- nome: ".32 Automatic (7.65mm pistola)"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "179,56"
+- nome: ".38 Smith & Wesson"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "202,51"
+- nome: ".380 ACP"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "245,32"
+- nome: ".32 NAA"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "268,81"
+- nome: ".9x18 Makarov"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "275,73"
+- nome: ".32H&R Magnum"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "309,22"
+- nome: ".38 SPL"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "353,27"
+- nome: ".38 TPC"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "375,97"
+- nome: ".30 Luger (7.65x25mm) obsoleto"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "396,41"
+- nome: ".22 WMR"
+  anexo: A
+  porte: curta
+  alma: lisa
+  uso: permitido
+  grupo: ACLP
+  energia_media_joules: "401,79"
+
+# Anexo B — ACRR
+- nome: ".38 Auto"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "419,17"
+- nome: "9x19mm"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "453,56"
+- nome: ".45 Auto Rim"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "471,20"
+- nome: ".44 S&W Special"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "497,98"
+- nome: ".45 ACP"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "545,71"
+- nome: "5,7x28mm FN"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "545,76"
+- nome: ".45 Glock Automatic Pistol"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "563,30"
+- nome: ".38 Super Automatic +P"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "566,61"
+- nome: ".40 S&W"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "569,16"
+- nome: ".45 Colt"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "595,74"
+- nome: ".357 Sig"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "625,95"
+- nome: ".356 TSW"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "680,34"
+- nome: ".400 Cor-Bom"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "734,00"
+- nome: ".10mm Auto"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "776,90"
+- nome: ".9x23 Winchester"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "785,19"
+- nome: ".327 Federal Magnum"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "815,61"
+- nome: ".221 Remington Fireball"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "955,74"
+- nome: ".357 MAG"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.020,20"
+- nome: ".45 Winchester Magnum"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.222,68"
+- nome: ".41 Remington Magnum"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.336,19"
+- nome: ".44 Remington Magnum"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.470,29"
+- nome: ".50 Action Express"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.917,38"
+- nome: ".480 Ruger"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.986,47"
+- nome: ".500 Special"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "1.991,78"
+- nome: ".429 Desert Eagle"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "2.133,89"
+- nome: ".457 Linebaugh"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "2.359,85"
+- nome: ".454 Casull"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "2.798,16"
+- nome: ".460 S&W Magnum"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "3.183,38"
+- nome: ".500 S&W Magnum"
+  anexo: B
+  porte: curta
+  alma: raiada
+  uso: restrito
+  grupo: ACRR
+  energia_media_joules: "3.212,49"
+
+# Anexo C — ALRP
+- nome: ".22 Short"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "88,32"
+- nome: ".22 Long"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "128,86"
+- nome: ".22 LR"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "168,97"
+- nome: ".17 Mach2"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "206,73"
+- nome: ".22 Winchester Rimfire"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "228,91"
+- nome: ".17 Hornady Magnum Rimfire"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "314,83"
+- nome: ".38 TPC"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "375,97"
+- nome: ".22 WMR (Rimfire)"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "401,79"
+- nome: ".32-20 Winchester"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "433,44"
+- nome: ".30 Super Carry"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "463,34"
+- nome: ".17 Winchester Super Magnum"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "525,25"
+- nome: ".25-20 Winchester"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "540,51"
+- nome: ".38-40 Winchester"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "716,53"
+- nome: ".17 Hornet"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "743,11"
+- nome: ".44-40 Winchester"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "754,20"
+- nome: ".22 Hornet"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "942,21"
+- nome: ".357 MAG"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.020,20"
+- nome: ".218 Bee"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.028,16"
+- nome: ".17 RemingtonFireball"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.032,10"
+- nome: ".17 Remington"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.145,69"
+- nome: ".30 Carbine"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.278,46"
+- nome: ".38-55 Winchester"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.297,16"
+- nome: ".221 Remington Fireball"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.332,02"
+- nome: ".6x45mm"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.505,01"
+- nome: ".222 Remington"
+  anexo: C
+  porte: longa
+  alma: raiada
+  uso: permitido
+  grupo: ALRP
+  energia_media_joules: "1.526,30"
+
+# Anexo D — ALRR
+- nome: "9x19mm"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "453,56"
+- nome: ".40 S&W"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "569,16"
+- nome: "300 AAC Blackout"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.536,66"
+- nome: ".204 Ruger"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.650,95"
+- nome: ".222 Remington Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.711,17"
+- nome: ".223 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.718,71"
+- nome: ".25-35 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.720,04"
+- nome: "5.56x45 mm"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.748,63"
+- nome: ".22-250 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.830,17"
+- nome: ".224 Valkyrie"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "1.988,08"
+- nome: ".22 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.024,90"
+- nome: "7.62x39"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.044,60"
+- nome: ".225 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.074,61"
+- nome: ".44 Remington Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.165,46"
+- nome: ".220 Swift"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.198,56"
+- nome: ".350 Legend"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.206,16"
+- nome: ".300 HAM'R"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.276,29"
+- nome: ".250 Savage"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.366,21"
+- nome: "6mm Advanced Rifle Catridge"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.366,22"
+- nome: "30-30 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.371,27"
+- nome: "6.5 Grendel"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.464,41"
+- nome: ".223 Winchester Super Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.475,25"
+- nome: "6.8mm Remington SPC"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.495,48"
+- nome: ".257 Roberts"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.510,32"
+- nome: ".35 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.530,81"
+- nome: "7-30 Waters"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.633,16"
+- nome: ".243 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.671,21"
+- nome: ".32 Winchester Special"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.720,34"
+- nome: ".375 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.767,38"
+- nome: ".6mm GT"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.774,07"
+- nome: ".454 Casull"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.798,16"
+- nome: "8mm Mauser (8x57)"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.801,88"
+- nome: "6mm Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.820,79"
+- nome: "6mm Creedmoor"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.824,70"
+- nome: ".30 Remington AR"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.897,37"
+- nome: ".243 Winchester Super Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.916,21"
+- nome: ".45-70 Government"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.917,91"
+- nome: "6.5x55 Swedish"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "2.939,51"
+- nome: ".260 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.062,56"
+- nome: "7mm Mauser (7x57)"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.098,57"
+- nome: ".300 Savage"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.101,76"
+- nome: ".30-40 Krag"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.117,02"
+- nome: "6.5 Creedmoor"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.147,75"
+- nome: ".25 Winchester Super Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.178,12"
+- nome: "25-06 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.179,69"
+- nome: ".303 British"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.237,91"
+- nome: ".307 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.277,91"
+- nome: "6.5-284 Norma"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.285,82"
+- nome: "6.8 True Velocity Composite"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.286,42"
+- nome: ".356 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.310,69"
+- nome: ".308 Marlin Express"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.336,54"
+- nome: ".308 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.402,27"
+- nome: "7mm-08 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.451,83"
+- nome: "7x64 Brenneke"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.461,44"
+- nome: ".270 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.477,40"
+- nome: ".264 Winchester Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.554,27"
+- nome: "7.62x51 mm"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.632,01"
+- nome: "277 SIG FURY"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.651,58"
+- nome: ".284 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.664,40"
+- nome: ".358 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.689,80"
+- nome: ".450 Bushmaster"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.713,56"
+- nome: "6.5 Precision Rifle Catridge"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.715,50"
+- nome: ".30-06 Springfield"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.753,43"
+- nome: ".348 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.777,58"
+- nome: ".280 Remington"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.816,43"
+- nome: ".338 Marlin Express"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.914,52"
+- nome: ".257 Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.915,54"
+- nome: ".444 Marlin"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.963,19"
+- nome: "6.5 Weatherby Rebated Precision Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "3.978,53"
+- nome: "30 Thompson Center"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.007,34"
+- nome: "7mm Remington Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.111,33"
+- nome: "7mm Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.234,92"
+- nome: "6.8 Western"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.242,08"
+- nome: "7mm Remington Short Action Ultra Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.245,79"
+- nome: ".270 Winchester Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.264,08"
+- nome: ".338 Federal"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.307,54"
+- nome: ".35 Whelen"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.365,50"
+- nome: ".405 Winchester"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.370,54"
+- nome: ".300 Holland & Holland Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.395,51"
+- nome: ".6.5-300 Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.412,31"
+- nome: "7mm Winchester Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.422,90"
+- nome: ".270 Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.431,43"
+- nome: ".280 Ackley Improved"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.478,49"
+- nome: ".26 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.488,65"
+- nome: ".350 Remington Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.529,23"
+- nome: ".27 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.623,38"
+- nome: ".300 Remington Short Action UltraMagnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.658,41"
+- nome: ".450 Marlin"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.692,49"
+- nome: "7mm Precision Rifle Catridge"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.707,83"
+- nome: "7mm Shooting Times Westerner"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.751,02"
+- nome: ".300 Winchester Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.783,51"
+- nome: "9.3x62"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.794,67"
+- nome: ".300 Ruger Compact Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.834,49"
+- nome: ".300 Winchester Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.843,55"
+- nome: "7mm Remington Ultra Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.891,32"
+- nome: "28 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.938,30"
+- nome: ".457 WildWest Guns"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "4.978,82"
+- nome: ".300 Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.070,27"
+- nome: ".338 Ruger Compact Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.091,48"
+- nome: ".300 Remington Ultra Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.142,14"
+- nome: "8mm Remington Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.180,49"
+- nome: ".325 Winchester Short Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.182,37"
+- nome: ".338 Weatherby Rebated Precision Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.301,55"
+- nome: ".300 Precision Rifle Catridge"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.301,55"
+- nome: ".338 Winchester Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.320,06"
+- nome: ".376 Steyr"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.409,68"
+- nome: ".475 Turnbull"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.433,07"
+- nome: "30 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.500,87"
+- nome: ".370 Sako Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.597,76"
+- nome: ".300 Norma Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "5.773,35"
+- nome: ".375 Holland & Holland Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.040,50"
+- nome: "35 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.095,27"
+- nome: "33 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.112,21"
+- nome: ".338 Remington Ultra Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.112,21"
+- nome: "340 Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.191,03"
+- nome: "338 Lapua Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.227,13"
+- nome: "375 Ruger"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.409,74"
+- nome: "338 Norma Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.427,59"
+- nome: "36 Nosler"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.438,13"
+- nome: "458 Winchester Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.604,85"
+- nome: "416 Rigby"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.762,77"
+- nome: "416 Remington Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.825,91"
+- nome: "375 Remington Ultra Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.828,96"
+- nome: "470 Nitro Express"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.956,89"
+- nome: "416 Ruger"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "6.992,98"
+- nome: "458 Lott"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "7.442,55"
+- nome: "500 Nitro Express 3\""
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "7.747,49"
+- nome: "416 Weatherby Magnum"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "8.487,06"
+- nome: "50 BMG (12.7x99mm)"
+  anexo: D
+  porte: longa
+  alma: raiada
+  uso: restrito
+  grupo: ALRR
+  energia_media_joules: "17.112,5"
+
+# Anexo E — ALLP
+- nome: "20 Caliber Wingo"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "6 mm"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "7 mm"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "310 Remington"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "32 Rimfire"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "9mm Rimfire"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "9mm Centerfire"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "9,1x40 mm"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "360 Centerfire"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "410 Bore"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "44 XL (19/16 polegadas)"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "11,15x52 mm"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "36 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "32 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "12/14 GA Martini Shotgun"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "28 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "55 Maynard"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "24 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "20 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "64 Maynard"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "18 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "16 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "15 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "14 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+- nome: "12 GA"
+  anexo: E
+  porte: longa
+  alma: lisa
+  uso: permitido
+  grupo: ALLP
+
+# Anexo F — ALLR
+- nome: "11 GA"
+  anexo: F
+  porte: longa
+  alma: lisa
+  uso: restrito
+  grupo: ALLR
+- nome: "10 GA"
+  anexo: F
+  porte: longa
+  alma: lisa
+  uso: restrito
+  grupo: ALLR
+- nome: "8 GA"
+  anexo: F
+  porte: longa
+  alma: lisa
+  uso: restrito
+  grupo: ALLR
+- nome: "4 GA"
+  anexo: F
+  porte: longa
+  alma: lisa
+  uso: restrito
+  grupo: ALLR

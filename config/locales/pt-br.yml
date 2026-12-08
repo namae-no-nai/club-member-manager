@@ -17,6 +17,7 @@ pt-BR:
         ammo_amount: "Quantidade de Munição"
         sheet: "Folha"
       weapon:
+        weapon_group: "Grupo da arma"
         weapon_types:
           pistola: "Pistola"
           revolver: "Revólver"
