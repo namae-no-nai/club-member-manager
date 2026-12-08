@@ -9,7 +9,7 @@ class EventsController < ApplicationController
   def generate_pdf
     # Validate that at least one search field is provided
     if params[:registry_certificate].blank? && params[:filiation_number].blank?
-      redirect_to(filter_events_path, alert: "Por favor, preencha o Certificado de Registro ou o Número de Filiação")
+      redirect_to(filter_events_path(annex: params[:annex]), alert: "Por favor, preencha o Certificado de Registro ou o Número de Filiação")
       return
     end
 
@@ -21,9 +21,12 @@ class EventsController < ApplicationController
     end
 
     if @partner.blank?
-      redirect_to(filter_events_path, alert: "Praticante não encontrado")
+      redirect_to(filter_events_path(annex: params[:annex]), alert: "Praticante não encontrado")
       return
     end
+
+    render :membership_declaration and return if params[:annex] == "b"
+
     start_date = Date.new(
       params["[start_date(1i)]"].to_i,
       params["[start_date(2i)]"].to_i,
