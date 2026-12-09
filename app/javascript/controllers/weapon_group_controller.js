@@ -49,8 +49,8 @@ export default class extends Controller {
   }
 
   groupChanged() {
-    if (this.modeValue === "new") this.fillUseFromGroup()
-    else this.autofilledValue = false
+    if (this.modeValue !== "new") this.autofilledValue = false
+    this.fillUseFromGroup()
     this.showSuggestion(this.suggestedGroup())
   }
 

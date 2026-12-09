@@ -6,6 +6,15 @@ class Weapon < ApplicationRecord
   ].freeze
 
   WEAPON_GROUPS = %w[ACLP ACRR ALRP ALRSP ALRR ALLP ALLR].freeze
+  WEAPON_GROUP_DESCRIPTIONS = {
+    "ACLP" => "Arma curta lisa permitida",
+    "ACRR" => "Arma curta raiada restrita",
+    "ALRP" => "Arma longa raiada permitida",
+    "ALRSP" => "Arma longa raiada semi-automática permitida",
+    "ALRR" => "Arma longa raiada restrita",
+    "ALLP" => "Arma longa lisa permitida",
+    "ALLR" => "Arma longa lisa restrita"
+  }.freeze
   RIMFIRE_SEMI_AUTO_CALIBER = ".22 LR".freeze
   SEMI_AUTO_ACTION = "semi-automático".freeze
 
@@ -70,6 +79,12 @@ class Weapon < ApplicationRecord
 
   def self.suggested_actions
     SUGGESTED_ACTIONS
+  end
+
+  def self.weapon_group_options
+    WEAPON_GROUPS.map do |group|
+      [ "#{group} - #{WEAPON_GROUP_DESCRIPTIONS.fetch(group)}", group ]
+    end
   end
 
   private

@@ -163,6 +163,8 @@ class WeaponsControllerTest < ActionDispatch::IntegrationTest
     assert_select "fieldset#weapon-section-classificacao legend", text: "Classificação"
     assert_select "fieldset#weapon-section-classificacao select[name='weapon[caliber]']", 1
     assert_select "fieldset#weapon-section-classificacao select[name='weapon[weapon_group]']", 1
+    assert_select "select[name='weapon[weapon_group]'] option[value=ALRP]", text: "ALRP - Arma longa raiada permitida"
+    assert_select "select[name='weapon[weapon_group]'] option[value=ALRSP]", text: "ALRSP - Arma longa raiada semi-automática permitida"
     assert_select "fieldset#weapon-section-socio select[name='weapon[partner_id]']", 1
   end
 

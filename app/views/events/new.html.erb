@@ -38,17 +38,18 @@
         <div id="weapons">
           <div class="weapon-wrapper grid grid-cols-1 gap-4">
             <div>
-              <%= form.label :date, 'Data da prática', class: "block text-sm font-medium text-gray-700" %>
-              <%= date_select nil, :date, {
+              <%= form.label :date, 'Data e hora da prática', class: "block text-sm font-medium text-gray-700" %>
+              <%= datetime_select nil, :date, {
                     start_year: 1925,
                     end_year: 2125,
-                    default: form.object.date || Date.today,
+                    default: form.object.date || Time.current,
                     prefix: "practices[]",
-                    use_two_digit_numbers: true
+                    use_two_digit_numbers: true,
+                    include_seconds: false
                   },
-                  { 
+                  {
                     class: "form-select mt-2",
-                    readonly: !@old_practice 
+                    readonly: !@old_practice
                   } %>
             </div>
 
@@ -90,15 +91,16 @@
           <div class="weapon-wrapper grid grid-cols-1 gap-4 mt-3">
           <hr class='mt-5'>
             <div>
-              <%= form.label :date, 'Data da prática', class: "block text-sm font-medium text-gray-700" %>
-              <%= date_select nil, :date, {
+              <%= form.label :date, 'Data e hora da prática', class: "block text-sm font-medium text-gray-700" %>
+              <%= datetime_select nil, :date, {
                     start_year: 1925,
                     end_year: 2125,
-                    default: form.object.date || Date.today,
+                    default: form.object.date || Time.current,
                     prefix: "practices[]",
-                    use_two_digit_numbers: true
+                    use_two_digit_numbers: true,
+                    include_seconds: false
                   },
-                  { 
+                  {
                     class: "form-select mt-2",
                     readonly: !@old_practice
                   } %>

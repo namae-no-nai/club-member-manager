@@ -40,8 +40,8 @@ class EventsController < ApplicationController
       "SELECT * FROM (
         SELECT RANK() OVER(PARTITION BY weapon_id ORDER BY date ASC) as ranking, * FROM events
       ) ranked_events
-      WHERE partner_id = ? AND date BETWEEN ? AND ?",
-      @partner.id, start_date, end_date
+      WHERE partner_id = ? AND date >= ? AND date < ?",
+      @partner.id, start_date, end_date + 1.day
     ]).group_by(&:weapon)
   end
 
