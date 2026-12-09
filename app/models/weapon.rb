@@ -71,10 +71,11 @@ class Weapon < ApplicationRecord
 
   def suggested_weapon_group
     entry = WeaponCaliberCatalog.find(caliber: caliber, porte: porte, alma: bore_type)
-    return unless entry
-    return "ALRSP" if alrsp?(entry)
 
-    entry["grupo"]
+    return "ALRSP" if entry && alrsp?(entry)
+    return semi_auto_long_weapon_group if semi_auto_long_weapon?
+
+    entry&.fetch("grupo")
   end
 
   def self.suggested_actions
@@ -91,5 +92,13 @@ class Weapon < ApplicationRecord
 
   def alrsp?(entry)
     entry["grupo"] == "ALRP" && caliber == RIMFIRE_SEMI_AUTO_CALIBER && action == SEMI_AUTO_ACTION
+  end
+
+  def semi_auto_long_weapon?
+    porte == "longa" && action == SEMI_AUTO_ACTION
+  end
+
+  def semi_auto_long_weapon_group
+    bore_type == "lisa" ? "ALLR" : "ALRR"
   end
 end
