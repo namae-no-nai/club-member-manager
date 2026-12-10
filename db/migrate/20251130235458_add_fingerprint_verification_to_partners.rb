@@ -3,4 +3,3 @@ class AddFingerprintVerificationToPartners < ActiveRecord::Migration[8.0]
     add_column :partners, :fingerprint_verification_ciphertext, :text
   end
 end
-

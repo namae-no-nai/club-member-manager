@@ -15,13 +15,13 @@ class WeaponsController < ApplicationController
   def create
     custom_action
     @weapon = Weapon.new(weapon_params)
-  
+
     if @weapon.save
       # Respond to Turbo or AJAX
       respond_to do |format|
         format.html do
           flash[:notice] = "Registros criados com sucesso."
-          redirect_to params[:weapon][:return_to].presence || root_path, notice: 'Arma criada com sucesso.'
+          redirect_to params[:weapon][:return_to].presence || root_path, notice: "Arma criada com sucesso."
         end
         format.json { render json: @weapon, status: :created }
       end
@@ -69,7 +69,7 @@ class WeaponsController < ApplicationController
 
   def archive_params
     if @weapon.archived_at?
-      return {archived_at:nil,
+      return { archived_at: nil,
         archived_reason: params.dig(:weapons, :archived_reason)
       }
     end
