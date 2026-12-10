@@ -88,6 +88,10 @@ class Weapon < ApplicationRecord
     end
   end
 
+  def self.authorized_use_for_group(group)
+    group.to_s.end_with?("R") ? "restrito" : "permitido"
+  end
+
   private
 
   def alrsp?(entry)

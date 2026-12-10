@@ -106,6 +106,17 @@ class WeaponsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "select[name='weapon[weapon_group]'] option[selected][value=ACLP]"
     assert_select "[data-weapon-group-target=suggestion]", text: AUTOFILL_NOTICE
+    assert_select "select[name='weapon[authorized_use]'] option[selected][value=permitido]"
+    assert_nil weapon.reload.weapon_group
+  end
+
+  test "edit autofill syncs authorized use with a restricted suggested group" do
+    weapon = legacy_weapon(caliber: "9x19mm", bore_type: "raiada", authorized_use: "permitido")
+
+    get edit_weapon_path(weapon), headers: MODERN_BROWSER
+
+    assert_select "select[name='weapon[weapon_group]'] option[selected][value=ACRR]"
+    assert_select "[data-weapon-group-target=suggestion]", text: AUTOFILL_NOTICE
     assert_select "select[name='weapon[authorized_use]'] option[selected][value=restrito]"
     assert_nil weapon.reload.weapon_group
   end

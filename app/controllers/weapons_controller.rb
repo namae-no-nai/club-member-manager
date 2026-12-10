@@ -36,7 +36,12 @@ class WeaponsController < ApplicationController
 
   def edit
     @weapon = Weapon.find params[:id]
-    @weapon.weapon_group = @weapon.suggested_weapon_group if @weapon.weapon_group.blank?
+    if @weapon.weapon_group.blank?
+      @weapon.weapon_group = @weapon.suggested_weapon_group
+      if @weapon.weapon_group.present?
+        @weapon.authorized_use = Weapon.authorized_use_for_group(@weapon.weapon_group)
+      end
+    end
     @group_autofilled = @weapon.weapon_group_changed?
     @partners = Partner.all
   end

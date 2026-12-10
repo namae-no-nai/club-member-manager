@@ -132,6 +132,13 @@ class WeaponTest < ActiveSupport::TestCase
     assert build_weapon(weapon_group: "ACRR", authorized_use: "permitido").save
   end
 
+  test "authorized_use_for_group is restrito for groups ending in R" do
+    assert_equal "restrito", Weapon.authorized_use_for_group("ACRR")
+    assert_equal "restrito", Weapon.authorized_use_for_group("ALRR")
+    assert_equal "permitido", Weapon.authorized_use_for_group("ACLP")
+    assert_equal "permitido", Weapon.authorized_use_for_group("ALRSP")
+  end
+
   test "update of legacy weapon without group and with free caliber saves" do
     weapon = build_weapon(caliber: "calibre inventado", weapon_group: nil)
     weapon.save!(validate: false)

@@ -38,6 +38,7 @@ export default class extends Controller {
     } else if (!this.groupTarget.value || this.autofilledValue) {
       this.groupTarget.value = suggested || ""
       this.autofilledValue = !!suggested
+      this.fillUseFromGroup()
     }
     this.showSuggestion(suggested)
   }
