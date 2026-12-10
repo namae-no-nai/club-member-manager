@@ -27,6 +27,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#partner-search-hint"
     assert_select "#annex-period-fields"
     assert_select "form[data-turbo=false]"
+    assert_select "input[type=submit][data-disable-with]", false
   end
 
   test "filter checks Anexo B when annex=b" do
