@@ -57,5 +57,5 @@ Rails.application.routes.draw do
   post :capture_fingerprint_verification, to: "fingerprint_verifications#capture"
   post :compare_fingerprint_verification, to: "fingerprint_verifications#compare"
 
-  get "/csv/generate", to: "csv#document"
+  get "/csv/generate", to: "csv#document", as: :csv_generate
 end

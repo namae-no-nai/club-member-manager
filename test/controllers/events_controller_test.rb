@@ -19,9 +19,14 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     get filter_events_path, headers: MODERN_BROWSER
 
     assert_response :success
-    assert_select "input[type=radio][name=annex]", 2
+    assert_select "input[type=radio][name=annex]", 3
     assert_select "input[type=radio][name=annex][value=e][checked]"
     assert_select "input[type=radio][name=annex][value=b][checked]", false
+    assert_select "input[type=radio][name=annex][value=csv][checked]", false
+    assert_select "#partner-search-fields"
+    assert_select "#partner-search-hint"
+    assert_select "#annex-period-fields"
+    assert_select "form[data-turbo=false]"
   end
 
   test "filter checks Anexo B when annex=b" do
@@ -30,6 +35,16 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "input[type=radio][name=annex][value=b][checked]"
     assert_select "input[type=radio][name=annex][value=e][checked]", false
+    assert_select "input[type=radio][name=annex][value=csv][checked]", false
+  end
+
+  test "filter checks CSV when annex=csv" do
+    get filter_events_path(annex: "csv"), headers: MODERN_BROWSER
+
+    assert_response :success
+    assert_select "input[type=radio][name=annex][value=csv][checked]"
+    assert_select "input[type=radio][name=annex][value=e][checked]", false
+    assert_select "input[type=radio][name=annex][value=b][checked]", false
   end
 
   test "generate_pdf annex b finds partner by registry certificate" do
