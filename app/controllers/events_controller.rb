@@ -126,13 +126,13 @@ class EventsController < ApplicationController
 
   def update_event_params
     params.require(:event).permit(
-      :partner_id, :date, :weapon_id, :activity, :ammo_amount
+      :partner_id, :date, :weapon_id, :activity, :ammo_amount, :level
     )
   end
 
   def practices_params
     params.permit(:authenticity_token, :commit,
-      practices: [ :date, :weapon_id, :activity, :ammo_amount ]
+      practices: [ :date, :weapon_id, :activity, :ammo_amount, :level ]
     )[:practices]
   end
 

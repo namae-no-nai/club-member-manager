@@ -34,7 +34,17 @@
             <div class="grid grid-cols-1 gap-4">
               <div>
                 <%= form.label :activity, 'Atividade', class: "block text-sm font-medium text-gray-700" %>
-                <%= form.text_field :activity, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+                <%= form.text_field :activity,
+                      class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700",
+                      oninput: "toggleEditLevel(this)" %>
+
+                <div id="edit-level-wrapper" class="mt-2" style="display: none;">
+                  <%= form.label :level, 'Nível (Competição)', class: "block text-sm font-medium text-gray-700" %>
+                  <%= form.select :level,
+                        [["Municipal", "Municipal"], ["Regional", "Regional"]],
+                        { include_blank: "Selecione o nível" },
+                        class: "form-select w-full mt-1 p-2 border rounded-md text-gray-700" %>
+                </div>
               </div>
 
               <div>
@@ -88,3 +98,18 @@
     <% end %>
   </div>
 </div>
+<script>
+  function toggleEditLevel(input) {
+    const wrapper = document.getElementById('edit-level-wrapper');
+    wrapper.style.display = input.value === 'Competição' ? 'block' : 'none';
+  }
+
+  function initEditLevel() {
+    const input = document.querySelector('[name="event[activity]"]');
+    if (input) toggleEditLevel(input);
+  }
+
+  document.addEventListener('DOMContentLoaded', initEditLevel);
+  document.addEventListener('turbo:load', initEditLevel);
+  initEditLevel();
+</script>

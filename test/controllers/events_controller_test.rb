@@ -83,4 +83,105 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", /ANEXO E/
   end
+
+  test "create persists the chosen level for competição" do
+    weapon = create_weapon
+
+    assert_difference "Event.count", 1 do
+      post events_path, params: {
+        event: { partner_id: @partner.id },
+        practices: [ practice_params(weapon, activity: "Competição", level: "Regional") ]
+      }, headers: MODERN_BROWSER
+    end
+
+    assert_redirected_to root_path
+    assert_equal "Regional", Event.last.level
+  end
+
+  test "create defaults treino to Municipal level" do
+    weapon = create_weapon
+
+    assert_difference "Event.count", 1 do
+      post events_path, params: {
+        event: { partner_id: @partner.id },
+        practices: [ practice_params(weapon, activity: "Treino") ]
+      }, headers: MODERN_BROWSER
+    end
+
+    assert_equal "Municipal", Event.last.level
+  end
+
+  test "update persists the chosen level for competição" do
+    weapon = create_weapon
+    event = Event.create!(
+      partner: @partner,
+      weapon: weapon,
+      activity: "Competição",
+      level: "Municipal",
+      date: Time.zone.local(2024, 5, 1, 10, 30),
+      ammo_amount: 10
+    )
+
+    patch event_path(event), params: {
+      event: { activity: "Competição", level: "Regional" }
+    }, headers: MODERN_BROWSER
+
+    assert_redirected_to events_path
+    assert_equal "Regional", event.reload.level
+  end
+
+  test "new renders the level select in every practice block" do
+    get new_event_path, headers: MODERN_BROWSER
+
+    assert_response :success
+    assert_select "select[name='practices[][level]']", 2
+    assert_select "select[name='practices[][level]'] option[value=Municipal]", 2
+    assert_select "select[name='practices[][level]'] option[value=Regional]", 2
+  end
+
+  test "edit renders the selected level" do
+    weapon = create_weapon
+    event = Event.create!(
+      partner: @partner,
+      weapon: weapon,
+      activity: "Competição",
+      level: "Regional",
+      date: Time.zone.local(2024, 5, 1, 10, 30),
+      ammo_amount: 10
+    )
+
+    get edit_event_path(event), headers: MODERN_BROWSER
+
+    assert_response :success
+    assert_select "select[name='event[level]'] option[selected][value=Regional]"
+  end
+
+  private
+
+  def create_weapon
+    Weapon.create!(
+      partner: @partner,
+      sigma: "123",
+      serial_number: "ABC123",
+      weapon_type: "pistola",
+      brand: "Taurus",
+      caliber: ".380",
+      model: "T4",
+      action: "semi-automático",
+      bore_type: "raiada",
+      authorized_use: "permitido",
+      weapon_group: "ACRR"
+    )
+  end
+
+  def practice_params(weapon, activity:, level: nil)
+    {
+      "date(1i)" => "2024", "date(2i)" => "5", "date(3i)" => "1",
+      "date(4i)" => "10", "date(5i)" => "30",
+      "weapon_id" => weapon.id,
+      "activity" => activity,
+      "ammo_amount" => 10,
+      "level" => level
+    }
+  end
 end

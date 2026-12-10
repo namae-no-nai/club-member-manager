@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_09_154432) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_10_120000) do
   create_table "credentials", force: :cascade do |t|
     t.binary "webauthn_id"
     t.string "public_key"
@@ -31,6 +31,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_154432) do
     t.integer "sheet", default: 1
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "level"
   end
 
   create_table "finger_prints", force: :cascade do |t|
