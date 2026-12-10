@@ -48,6 +48,9 @@ class CsvControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='[start_date(1i)]']"
     assert_select "select[name='[end_date(1i)]']"
     assert_select "input[type=submit][value=?]", "Gerar CSV"
+    assert_select "input[type=submit][value=?][data-disable-with]", "Gerar CSV", false
+    assert_select "input[type=submit][value=?][disabled]", "Gerar CSV", false
+    assert_select "button[type=submit][name=period][value=last_two_days]", text: "Gerar CSV dos últimos 2 dias"
     assert_select "a[href=?]", root_path
   end
 
@@ -60,6 +63,18 @@ class CsvControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.headers["Content-Disposition"], "habitualidade_2040-03-10_2040-03-11.csv"
     assert response.body.start_with?(HEADER_LINE)
     refute response.body.start_with?("\uFEFF")
+  end
+
+  test "baixa o csv de hoje e ontem" do
+    travel_to Time.zone.local(2040, 3, 11, 12, 0) do
+      get "/csv/generate", params: { period: "last_two_days" }, headers: MODERN_BROWSER
+    end
+
+    assert_response :success
+    assert_equal "text/csv", response.media_type
+    assert_includes response.headers["Content-Disposition"], "attachment"
+    assert_includes response.headers["Content-Disposition"], "habitualidade_2040-03-10_2040-03-11.csv"
+    assert_includes response.body, "SIGMA-1"
   end
 
   test "redireciona para o filtro quando faltam as datas" do
