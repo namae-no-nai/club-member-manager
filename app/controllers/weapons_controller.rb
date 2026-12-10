@@ -21,7 +21,7 @@ class WeaponsController < ApplicationController
       respond_to do |format|
         format.html do
           flash[:notice] = "Registros criados com sucesso."
-          redirect_to params[:weapon][:return_to].presence || root_path, notice: "Arma criada com sucesso."
+          redirect_to safe_return_path(params[:weapon][:return_to], root_path), notice: "Arma criada com sucesso."
         end
         format.json { render json: @weapon, status: :created }
       end

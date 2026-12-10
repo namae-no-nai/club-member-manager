@@ -1,4 +1,8 @@
 class ApplicationController < ActionController::Base
+  include ApplicationHelper
+
+  private :safe_return_path
+
   allow_browser versions: :modern
   before_action :set_locale
   helper_method :current_user

@@ -72,6 +72,22 @@ class WeaponsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "ACRR", Weapon.last.weapon_group
   end
 
+  test "create redirects to a safe local return path" do
+    post weapons_path, params: { weapon: weapon_params(return_to: "/events") }, headers: MODERN_BROWSER
+
+    assert_redirected_to "/events"
+  end
+
+  test "create falls back to root for unsafe return paths" do
+    [ "https://evil.example", "evil.example", "//evil.example" ].each do |return_to|
+      assert_difference "Weapon.count", 1 do
+        post weapons_path, params: { weapon: weapon_params(return_to: return_to) }, headers: MODERN_BROWSER
+      end
+
+      assert_redirected_to root_path
+    end
+  end
+
   test "create re-render keeps chosen weapon_group" do
     post weapons_path, params: { weapon: weapon_params(sigma: "", weapon_group: "ALLR") }, headers: MODERN_BROWSER
 

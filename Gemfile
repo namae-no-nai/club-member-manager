@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "rails", "~> 8.0.1"
+gem "rails", "~> 8.1.4"
 gem "propshaft"
 gem "sqlite3", ">= 2.1"
 gem "puma", ">= 5.0"
@@ -10,9 +10,6 @@ gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "jbuilder"
 gem "csv"
-# Rails 8.0's ActiveSupport::JSON uses JSON.generate(quirks_mode: true),
-# which json 3.x removed. Rails 8.1+ is required to use json 3.
-gem "json", "< 3"
 gem "cpf_cnpj"
 gem "webauthn"
 gem "wicked_pdf"

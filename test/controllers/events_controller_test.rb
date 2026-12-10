@@ -127,6 +127,32 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Municipal", Event.last.level
   end
 
+  test "create redirects to a safe local return path" do
+    weapon = create_weapon
+
+    post events_path, params: {
+      event: { partner_id: @partner.id },
+      practices: [ practice_params(weapon, activity: "Treino") ],
+      return_to: "/records"
+    }, headers: MODERN_BROWSER
+
+    assert_redirected_to "/records"
+  end
+
+  test "create falls back to root for unsafe return paths" do
+    weapon = create_weapon
+
+    [ "https://evil.example", "evil.example", "//evil.example" ].each do |return_to|
+      post events_path, params: {
+        event: { partner_id: @partner.id },
+        practices: [ practice_params(weapon, activity: "Treino") ],
+        return_to: return_to
+      }, headers: MODERN_BROWSER
+
+      assert_redirected_to root_path
+    end
+  end
+
   test "update persists the chosen level for competição" do
     weapon = create_weapon
     event = Event.create!(
