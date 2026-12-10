@@ -10,16 +10,12 @@
       <fieldset class="flex flex-wrap gap-x-6 gap-y-2">
         <legend class="block text-sm font-medium text-gray-700 mb-1">Documento</legend>
         <label class="flex items-center gap-2 text-sm text-gray-700">
-          <%= radio_button_tag :annex, "e", !%w[b csv].include?(params[:annex]), onchange: "toggleAnnexPeriod()" %>
+          <%= radio_button_tag :annex, "e", params[:annex] != "b", onchange: "toggleAnnexPeriod()" %>
           Habitualidade (Anexo E)
         </label>
         <label class="flex items-center gap-2 text-sm text-gray-700">
           <%= radio_button_tag :annex, "b", params[:annex] == "b", onchange: "toggleAnnexPeriod()" %>
           Declaração de filiação (Anexo B)
-        </label>
-        <label class="flex items-center gap-2 text-sm text-gray-700">
-          <%= radio_button_tag :annex, "csv", params[:annex] == "csv", onchange: "toggleAnnexPeriod()" %>
-          Planilha CSV (habitualidade)
         </label>
       </fieldset>
 
@@ -63,38 +59,17 @@
 
 <script>
   function toggleAnnexPeriod() {
-    const annex = document.querySelector('input[name="annex"]:checked').value;
-    const isB = annex === 'b';
-    const isCsv = annex === 'csv';
-    const form = document.querySelector('form');
+    const isB = document.querySelector('input[name="annex"]:checked').value === 'b';
     const period = document.getElementById('annex-period-fields');
-    const partnerFields = document.getElementById('partner-search-fields');
-    const partnerHint = document.getElementById('partner-search-hint');
-    const submit = form.querySelector('input[type="submit"]');
 
     period.classList.toggle('hidden', isB);
     period.querySelectorAll('select').forEach((select) => { select.disabled = isB; });
-
-    partnerFields.classList.toggle('hidden', isCsv);
-    partnerFields.querySelectorAll('input').forEach((input) => { input.disabled = isCsv; });
-    partnerHint.classList.toggle('hidden', isCsv);
-
-    if (isCsv) {
-      form.action = '<%= csv_generate_path %>';
-      form.target = '_self';
-      submit.value = 'Gerar CSV';
-    } else {
-      form.action = '<%= generate_pdf_events_path %>';
-      form.target = '_blank';
-      submit.value = 'Filtrar e gerar PDF';
-    }
   }
 
   toggleAnnexPeriod();
 
   function handlePdfFormSubmit(event) {
     const annex = document.querySelector('input[name="annex"]:checked').value;
-    if (annex === 'csv') return true;
 
     // Validate that at least one search field is filled
     const registryCertificate = document.querySelector('input[name="registry_certificate"]').value;

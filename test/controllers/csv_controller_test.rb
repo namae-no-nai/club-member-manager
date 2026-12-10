@@ -40,6 +40,17 @@ class CsvControllerTest < ActionDispatch::IntegrationTest
     )
   end
 
+  test "renderiza o formulário de geração de CSV" do
+    get csv_filter_path, headers: MODERN_BROWSER
+
+    assert_response :success
+    assert_select "form[action=?]", csv_generate_path
+    assert_select "select[name='[start_date(1i)]']"
+    assert_select "select[name='[end_date(1i)]']"
+    assert_select "input[type=submit][value=?]", "Gerar CSV"
+    assert_select "a[href=?]", root_path
+  end
+
   test "baixa o csv do período informado" do
     get "/csv/generate", params: date_params(2040, 3, 10, 2040, 3, 11), headers: MODERN_BROWSER
 
@@ -54,14 +65,14 @@ class CsvControllerTest < ActionDispatch::IntegrationTest
   test "redireciona para o filtro quando faltam as datas" do
     get "/csv/generate", params: { annex: "csv" }, headers: MODERN_BROWSER
 
-    assert_redirected_to filter_events_path(annex: "csv")
+    assert_redirected_to csv_filter_path
     assert_equal "Informe a data inicial e a data final.", flash[:alert]
   end
 
   test "redireciona para o filtro quando a data é inválida" do
     get "/csv/generate", params: date_params(2040, 13, 1, 2040, 3, 11), headers: MODERN_BROWSER
 
-    assert_redirected_to filter_events_path(annex: "csv")
+    assert_redirected_to csv_filter_path
     assert_equal "Informe a data inicial e a data final.", flash[:alert]
   end
 

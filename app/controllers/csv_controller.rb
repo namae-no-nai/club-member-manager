@@ -1,10 +1,12 @@
 class CsvController < ApplicationController
+  def new; end
+
   def document
     start_date = date_from_params(:start_date)
     end_date = date_from_params(:end_date)
 
     if start_date.blank? || end_date.blank?
-      redirect_to filter_events_path(annex: "csv"),
+      redirect_to csv_filter_path,
                   alert: "Informe a data inicial e a data final."
       return
     end
