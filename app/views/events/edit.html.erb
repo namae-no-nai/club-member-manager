@@ -1,10 +1,10 @@
 <div class="flex justify-center items-center min-h-screen">
-  <div class="w-full max-w-2xl">
+  <div class="w-full max-w-6xl">
     <div class="text-center mb-6">
       <h1 class="text-3xl font-bold text-red-600">Editar Registro</h1>
     </div>
 
-    <%= form_with(model: @event, url: event_path(@event), method: :patch, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-lg mx-auto") do |form| %>
+    <%= form_with(model: @event, url: event_path(@event), method: :patch, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-6xl mx-auto") do |form| %>
       <%= hidden_field_tag :partner_id, params[:partner_id] if params[:partner_id].present? %>
       <% if @event.errors.any? %>
         <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
@@ -17,42 +17,73 @@
         </div>
       <% end %>
 
-      <div class="grid grid-cols-1 gap-4">
-        <div>
-          <%= form.label :partner_id, 'Praticante', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.collection_select :partner_id, Partner.all, :id, :full_name, prompt: "Selecione o praticante", class: "form-select w-full mt-1 p-2 border rounded-md text-gray-700" %>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-6">
+          <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="px-2 text-lg font-semibold text-gray-700">Praticante</legend>
+            <div class="grid grid-cols-1 gap-4">
+              <div>
+                <%= form.label :partner_id, 'Praticante', class: "block text-sm font-medium text-gray-700" %>
+                <%= form.collection_select :partner_id, Partner.all, :id, :friendly_name, prompt: "Selecione o praticante", class: "form-select w-full mt-1 p-2 border rounded-md text-gray-700" %>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="px-2 text-lg font-semibold text-gray-700">Prática</legend>
+            <div class="grid grid-cols-1 gap-4">
+              <div>
+                <%= form.label :activity, 'Atividade', class: "block text-sm font-medium text-gray-700" %>
+                <%= form.text_field :activity, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+              </div>
+
+              <div>
+                <%= form.label :date, 'Data e hora', class: "block text-sm font-medium text-gray-700" %>
+                <div class="mt-1 flex flex-wrap items-center gap-y-2">
+                  <%= form.datetime_select :date,
+                        {
+                          start_year: 1925,
+                          end_year: 2125,
+                          use_two_digit_numbers: true,
+                          include_seconds: false,
+                          date_separator: tag.span("/", class: "mx-1 text-gray-400"),
+                          datetime_separator: tag.span("às", class: "mx-2 text-sm text-gray-500"),
+                          time_separator: tag.span(":", class: "mx-1 text-gray-500")
+                        },
+                        class: "rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500" %>
+                </div>
+              </div>
+            </div>
+          </fieldset>
         </div>
 
-        <div>
-          <%= form.label :activity, 'Atividade', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :activity, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+          <legend class="px-2 text-lg font-semibold text-gray-700">Arma e munição</legend>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <%= form.label :weapon_id, 'Arma', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.collection_select :weapon_id, @weapons, :id, :friendly_name, prompt: "Selecione a arma", class: "form-select w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
 
-        <div>
-          <%= form.label :date, 'Data', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.date_select :date, start_year: 1925, end_year: 2125, use_two_digit_numbers: true, class: "form-input w-full mt-1 p-2 border rounded-md" %>
-        </div>
+            <div>
+              <%= form.label :ammo_amount, 'Quantidade de munição', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.number_field :ammo_amount, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
 
-        <div>
-          <%= form.label :weapon_id, 'Arma', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.collection_select :weapon_id, @weapons, :id, :friendly_name, prompt: "Selecione a arma", class: "form-select w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
-
-        <div>
-          <%= form.label :ammo_amount, 'Quantidade de munição', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.number_field :ammo_amount, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
-
-        <div>
-          <%= form.label :sheet, 'Ficha', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.number_field :sheet, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700", min: 1 %>
-        </div>
+            <div>
+              <%= form.label :sheet, 'Ficha', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.number_field :sheet, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700", min: 1 %>
+            </div>
+          </div>
+        </fieldset>
       </div>
 
       <div class="mt-6 flex justify-between items-center">
-        <%= form.submit "Salvar Alterações", class: "bg-blue-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-blue-700 transition" %>
-        <%= link_to "Deletar", event_path(@event, partner_id: params[:partner_id]), method: :delete, data: { confirm: "Tem certeza?", turbo: false }, class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
-        <%= link_to 'Cancelar', params[:partner_id].present? ? partner_path(params[:partner_id]) : events_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center ml-4 transition-all" %>
+        <%= link_to 'Cancelar', params[:partner_id].present? ? partner_path(params[:partner_id]) : events_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center transition-all" %>
+        <div class="flex gap-2">
+          <%= link_to "Deletar", event_path(@event, partner_id: params[:partner_id]), method: :delete, data: { confirm: "Tem certeza?", turbo: false }, class: "text-red-600 hover:bg-red-100 px-4 py-2 border border-red-600 rounded-md transition-all" %>
+          <%= form.submit "Salvar Alterações", class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
+        </div>
       </div>
     <% end %>
   </div>

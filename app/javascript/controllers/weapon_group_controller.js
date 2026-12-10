@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Calibre (select2 com tags), grupo da arma e uso autorizado.
 // O catálogo (com o grupo de cada entrada) vem do servidor; a regra em Ruby (Weapon#suggested_weapon_group)
-// é a testada. Aqui só repetimos o lookup e a exceção ALRSP.
+// é a testada. Aqui repetimos o lookup, a exceção ALRSP e a regra de arma longa semi-automática.
 export default class extends Controller {
   static targets = [ "type", "bore", "caliber", "action", "group", "use", "suggestion" ]
   static values = { catalog: Array, mode: String, autofilled: Boolean }
@@ -26,14 +26,8 @@ export default class extends Controller {
   }
 
   typeOrBoreChanged() {
-    if (this.modeValue === "new") {
-      this.refreshCaliberOptions({ keepCurrent: false })
-      this.groupTarget.value = ""
-      this.showSuggestion(null)
-    } else {
-      this.refreshCaliberOptions()
-      this.inputChanged()
-    }
+    this.refreshCaliberOptions({ keepCurrent: this.modeValue !== "new" })
+    this.inputChanged()
   }
 
   inputChanged() {
@@ -49,8 +43,8 @@ export default class extends Controller {
   }
 
   groupChanged() {
-    if (this.modeValue === "new") this.fillUseFromGroup()
-    else this.autofilledValue = false
+    if (this.modeValue !== "new") this.autofilledValue = false
+    this.fillUseFromGroup()
     this.showSuggestion(this.suggestedGroup())
   }
 
@@ -81,9 +75,16 @@ export default class extends Controller {
     const caliber = this.caliberTarget.value
     const entry = this.catalogValue.find(e =>
       e.nome === caliber && e.porte === this.porte() && e.alma === this.boreTarget.value)
-    if (!entry) return null
-    if (entry.grupo === "ALRP" && caliber === ".22 LR" && this.actionTarget.value === "semi-automático") return "ALRSP"
-    return entry.grupo
+
+    if (entry && entry.grupo === "ALRP" && caliber === ".22 LR" && this.actionTarget.value === "semi-automático") {
+      return "ALRSP"
+    }
+
+    if (this.porte() === "longa" && this.actionTarget.value === "semi-automático") {
+      return this.boreTarget.value === "lisa" ? "ALLR" : "ALRR"
+    }
+
+    return entry ? entry.grupo : null
   }
 
   refreshCaliberOptions({ keepCurrent = true } = {}) {
