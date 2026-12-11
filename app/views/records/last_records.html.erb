@@ -1,16 +1,61 @@
-<div class="min-h-screen bg-gray-100 p-8">
-  <div class="mb-6">
-    <%= link_to "← Voltar", root_path, class: "text-blue-600 hover:underline text-lg font-semibold" %>
+<div class="page-head">
+  <div>
+    <%= link_to root_path, class: "back-link" do %>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      Início
+    <% end %>
+    <h1>Registros</h1>
+    <p>Consulte e edite sócios, habitualidades e armas.</p>
   </div>
+  <div class="page-actions">
+    <%= link_to new_partner_path, class: "btn btn-primary btn-sm" do %>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Novo sócio
+    <% end %>
+    <%= link_to bulk_partners_path, class: "btn btn-secondary btn-sm" do %>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>
+      Importar CSV
+    <% end %>
+  </div>
+</div>
 
-  <div class="flex space-x-4 border-b-2 border-gray-300 mb-6">
-    <%= link_to "Sócios", last_partner_records_path, data: { turbo_frame: "last_records" }, class: "px-4 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-400 transition" %>
-    <%= link_to "Habitualidades", last_events_records_path, data: { turbo_frame: "last_records" }, class: "px-4 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-400 transition" %>
+<div class="card" data-records-tabs>
+  <div class="tabs" role="tablist" aria-label="Tipos de registro">
+    <%= link_to last_partner_records_path, data: { turbo_frame: "last_records", tab: "socios" }, role: "tab", aria: { selected: (@tab == "socios").to_s }, class: "tab #{"active" if @tab == "socios"}" do %>
+      Sócios
+    <% end %>
+    <%= link_to last_events_records_path, data: { turbo_frame: "last_records", tab: "habitualidades" }, role: "tab", aria: { selected: (@tab == "habitualidades").to_s }, class: "tab #{"active" if @tab == "habitualidades"}" do %>
+      Habitualidades
+    <% end %>
+    <%= link_to last_weapons_records_path, data: { turbo_frame: "last_records", tab: "armas" }, role: "tab", aria: { selected: (@tab == "armas").to_s }, class: "tab #{"active" if @tab == "armas"}" do %>
+      Armas
+    <% end %>
   </div>
 
   <%= turbo_frame_tag "last_records" do %>
-    <p class="text-gray-500">Selecione uma aba para visualizar os dados.</p>
+    <% case @tab %>
+    <% when "armas" %>
+      <%= render "records/weapons_records_content" %>
+    <% when "habitualidades" %>
+      <%= render "records/events_records_content" %>
+    <% else %>
+      <%= render "records/partner_records_content" %>
+    <% end %>
   <% end %>
 </div>
 
+<script>
+  function setActiveRecordTab(tab) {
+    document.querySelectorAll('[data-records-tabs] .tab').forEach(function (element) {
+      const active = element.dataset.tab === tab;
+      element.classList.toggle('active', active);
+      element.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
 
+  document.addEventListener('click', function (event) {
+    const tab = event.target.closest('[data-records-tabs] .tab');
+    if (!tab) return;
+    setActiveRecordTab(tab.dataset.tab);
+  });
+</script>
