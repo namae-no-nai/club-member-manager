@@ -1,0 +1,123 @@
+<% if @partner_id.blank? %>
+  <div class="toolbar">
+    <%= form_with url: last_weapons_records_path, method: :get, class: "searchbar", role: "search" do |form| %>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <%= form.search_field :search, value: params[:search], placeholder: "Buscar por sócio, marca ou nº de série...", "aria-label": "Buscar arma" %>
+      <%= form.submit "Buscar", class: "btn btn-primary btn-sm" %>
+    <% end %>
+    <span class="chip">10 por página</span>
+  </div>
+<% end %>
+
+<% if @weapons.any? %>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <% if @partner_id.blank? %>
+            <th>Sócio</th>
+          <% end %>
+          <th>Marca</th>
+          <th>Nº de série</th>
+          <th>Situação</th>
+          <th style="text-align:right;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @weapons.each do |weapon| %>
+          <tr>
+            <% if @partner_id.blank? %>
+              <td data-label="Sócio"><%= weapon.partner.full_name %></td>
+            <% end %>
+            <td data-label="Marca"><%= weapon.brand %></td>
+            <td data-label="Nº de série"><%= weapon.serial_number %></td>
+            <td data-label="Situação">
+              <label class="inline-flex items-center cursor-pointer" title="Clique para ativar ou arquivar">
+                <input
+                  type="checkbox"
+                  <%= "checked" if !weapon.archived_at? %>
+                  class="sr-only peer"
+                  onclick="openModal(<%= weapon.id %>, event)"
+                >
+                <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></span>
+                <span class="ml-2 text-xs font-semibold text-gray-600"><%= weapon.archived_at? ? "Arquivada" : "Ativa" %></span>
+              </label>
+            </td>
+            <td class="cell-actions" data-label="Ações">
+              <div class="row-actions">
+                <%= link_to "Editar", edit_weapon_path(weapon, partner_id: @partner_id), data: { turbo: false }, class: "btn btn-primary btn-sm" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v5c0 4.4-2.8 7.9-7 10-4.2-2.1-7-5.6-7-10V6l7-3z"></path>
+      <path d="M9.5 12l1.8 1.8L15 10"></path>
+    </svg>
+    <h3>Nenhuma arma encontrada</h3>
+    <p>Não há armas para exibir.</p>
+  </div>
+<% end %>
+
+<div
+  id="archive_modal"
+  class="fixed inset-0 z-50 grid place-content-center bg-black/50 hidden p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+>
+  <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
+    <h2 id="modalTitle" class="text-xl font-bold text-gray-900 sm:text-2xl"></h2>
+
+    <%= form_with(model: Weapon.new, method: :patch) do |form| %>
+      <%= hidden_field_tag :partner_id, @partner_id %>
+      <div class="mt-4">
+        <%= form.label :archived_reason, 'Motivo', class: "block text-sm font-medium text-gray-700"  %>
+        <%= form.text_field :archived_reason, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+      </div>
+
+      <footer class="mt-6 flex justify-end gap-2">
+        <button
+          type="button"
+          class="rounded bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
+          onclick="closeModal()"
+        >
+          Cancelar
+        </button>
+
+        <button
+          class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+        >
+          Confirmar
+        </button>
+      </footer>
+    <% end %>
+  </div>
+</div>
+
+<%= paginate @weapons, theme: 'tailwind', params: { turbo_frame: "last_records", partner_id: @partner_id } %>
+
+<script>
+  function openModal(id, event) {
+    event.preventDefault();
+    let modal = document.getElementById('archive_modal');
+    let toggle = event.target.checked ? 'Ativar' : 'Arquivar';
+    modal.querySelector('#modalTitle').innerText = `${toggle} sua arma`
+    modal.querySelector('form').setAttribute('action', `/weapons/${id}/archive`);
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal(event) {
+    let modal = document.getElementById('archive_modal');
+    modal.querySelector('form').reset();
+    modal.classList.add('hidden');
+  }
+</script>

@@ -1,5 +1,17 @@
 class RecordsController < ApplicationController
   def last_records
+    @tab = params[:tab].presence || "socios"
+
+    case @tab
+    when "armas"
+      @partner_id = params[:partner_id]
+      @weapons = fetch_filtered_weapons
+    when "habitualidades"
+      @events = fetch_filtered_events
+      @partner_id = params[:partner_id]
+    else
+      @partners = fetch_filtered_partners
+    end
   end
 
   def last_events_records
@@ -9,9 +21,7 @@ class RecordsController < ApplicationController
   end
 
   def last_weapons_records
-    @weapons = Weapon.where(partner_id: params[:partner_id])
-                     .order(created_at: :desc)
-                     .page(params[:page]).per(10)
+    @weapons = fetch_filtered_weapons
     @partner_id = params[:partner_id]
     render layout: false
   end
@@ -48,5 +58,26 @@ class RecordsController < ApplicationController
       Event.order(created_at: :desc)
            .page(params[:page]).per(10)
     end
+  end
+
+  def fetch_filtered_weapons
+    scope = if params[:partner_id].present?
+      Weapon.where(partner_id: params[:partner_id])
+    else
+      Weapon.all
+    end
+
+    if params[:search].present?
+      search_term = "%#{params[:search].downcase}%"
+      scope = scope.left_joins(:partner)
+                   .where(
+                     "LOWER(weapons.brand) LIKE :term OR " \
+                     "LOWER(weapons.serial_number) LIKE :term OR " \
+                     "LOWER(partners.full_name) LIKE :term",
+                     term: search_term
+                   )
+    end
+
+    scope.order(created_at: :desc).page(params[:page]).per(10)
   end
 end
