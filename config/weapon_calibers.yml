@@ -9,8 +9,8 @@
 #   C longa  raiada permitido ALRP | D longa  raiada restrito ALRR
 #   E longa  lisa   permitido ALLP | F longa  lisa   restrito ALLR
 #
-# ALRSP não aparece aqui: depende do funcionamento. É ".22 LR" do Anexo C (longa raiada) com
-# action "semi-automático".
+# ALRSP não aparece aqui: depende do funcionamento. É ".22 LR" de arma longa (carabina ou
+# espingarda) com action "semi-automático", independente da alma.
 #
 # energia_media_joules: texto, como no documento (os Anexos E e F não têm energia).
 #
