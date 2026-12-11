@@ -1,40 +1,53 @@
-<div class="flex justify-center items-center min-h-screen">
-  <div class="w-full max-w-2xl">
-    <h1 class="text-3xl font-bold text-red-600 mb-6 text-center">Gerar CSV de Habitualidade</h1>
-    <%= form_with(
-        url: csv_generate_path,
-        method: :get,
-        local: true,
-        html: { data: { turbo: false } },
-        class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-lg mx-auto space-y-4") do |f| %>
-      <div class="space-y-4">
-        <div>
-          <%= f.label :start_date, "Data inicial", class: "block text-sm font-medium text-gray-700" %>
-          <%= f.date_select :start_date, start_year: 1925, end_year: 2125, required: true, use_two_digit_numbers: true, class: "form-input w-full mt-1 p-2 border rounded-md" %>
-        </div>
-
-        <div>
-          <%= f.label :end_date, "Data Final", class: "block text-sm font-medium text-gray-700" %>
-          <%= f.date_select :end_date, start_year: 1925, end_year: 2125, required: true, use_two_digit_numbers: true, class: "form-input border-gray-300 rounded-md p-2" %>
-        </div>
-      </div>
-
-      <div class="mt-6 flex flex-col gap-3">
-        <div class="flex justify-between items-center">
-          <%= f.submit "Gerar CSV", class: "bg-red-600 text-white px-6 py-3 rounded-md shadow-md hover:bg-red-700 transition", data: { disable_with: false } %>
-          <%= link_to 'Voltar', root_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center ml-4 transition-all" %>
-        </div>
-
-        <%= f.button "Gerar CSV dos últimos 2 dias",
-            name: "period",
-            value: "last_two_days",
-            type: "submit",
-            class: "w-full bg-white text-red-600 px-6 py-3 border border-red-600 rounded-md shadow-md hover:bg-red-100 transition" %>
-      </div>
-
-      <p class="text-xs text-gray-500 italic text-center">
-        O arquivo é baixado automaticamente e esta página permanece aberta para gerar outros CSVs.
-      </p>
+<div class="page-head">
+  <div>
+    <%= link_to root_path, class: "back-link" do %>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      Início
     <% end %>
+    <h1>Gerar CSV de Habitualidade</h1>
+    <p>Exporte as habitualidades do período selecionado.</p>
   </div>
 </div>
+
+<%= form_with(
+    url: csv_generate_path,
+    method: :get,
+    local: true,
+    html: { data: { turbo: false } },
+    class: "form-card center narrow") do |f| %>
+  <fieldset class="fieldset">
+    <legend class="legend">Período</legend>
+    <div class="field">
+      <%= f.label :start_date, "Data inicial", class: "label" %>
+      <div class="date-row">
+        <%= f.date_select :start_date, { start_year: 1925, end_year: 2125, required: true, use_two_digit_numbers: true }, class: "form-input p-2 border rounded-md" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.label :end_date, "Data Final", class: "label" %>
+      <div class="date-row">
+        <%= f.date_select :end_date, { start_year: 1925, end_year: 2125, required: true, use_two_digit_numbers: true }, class: "form-input p-2 border rounded-md" %>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <%= link_to 'Voltar', root_path, class: "btn btn-ghost" %>
+    <div class="right">
+      <%= f.submit "Gerar CSV", class: "btn btn-primary", data: { disable_with: false } %>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <%= f.button "Gerar CSV dos últimos 2 dias",
+        name: "period",
+        value: "last_two_days",
+        type: "submit",
+        class: "btn btn-secondary btn-block" %>
+  </div>
+
+  <p class="hint text-center mt-4">
+    O arquivo é baixado automaticamente e esta página permanece aberta para gerar outros CSVs.
+  </p>
+<% end %>

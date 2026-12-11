@@ -1,191 +1,200 @@
-<div class="flex justify-center items-center min-h-screen">
-  <div class="w-full max-w-6xl">
-    <div class="text-center mb-6">
-      <h1 class="text-3xl font-bold text-red-600">Criar Habitualidade</h1>
-    </div>
-
-    <%= form_with(model: @event, url: events_path, local: true, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-3xl mx-auto") do |form| %>
-      <%= hidden_field_tag :return_to, params[:return_to] if params[:return_to].present? %>
-      <% if @event.errors.any? %>
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
-          <strong class="font-bold"><%= pluralize(@event.errors.count, "error") %> prevented this event from being saved:</strong>
-          <ul class="mt-2">
-            <% @event.errors.full_messages.each do |message| %>
-              <li class="text-sm"><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-      <div class="grid grid-cols-1 gap-6" data-controller="nested-form">
-        <fieldset class="border border-gray-300 rounded-md p-4">
-          <legend class="px-2 text-lg font-semibold text-gray-700">Praticante</legend>
-          <div class="grid grid-cols-1 gap-4">
-            <div>
-              <%= form.label :partner_id, class: "block text-sm font-medium text-gray-700" %>
-              <%= form.collection_select :partner_id,
-                                         @partners,
-                                         :id,
-                                         :friendly_name,
-                                         {},
-                                         {
-                                            prompt: "Selecione o CR do atirador",
-                                            class: "form-select w-full mt-1 p-2 border rounded-md select2 partner-select",
-                                            readonly: !@old_practice,
-                                            data: { action: "change->nested-form#updateWeapons" }
-                                          }
-                                        %>
-            </div>
-
-            <%= link_to 'Caso não encontrou o sócio clique aqui para criar um novo', new_partner_path, class: 'text-blue-600 hover:text-blue-800 font-medium underline' if @old_practice %>
-          </div>
-        </fieldset>
-
-        <fieldset class="border border-gray-300 rounded-md p-4">
-          <legend class="px-2 text-lg font-semibold text-gray-700">Práticas</legend>
-          <div id="weapons" class="flex flex-col gap-4">
-            <div class="weapon-wrapper grid grid-cols-1 gap-4">
-              <div>
-                <%= form.label :date, 'Data e hora da prática', class: "block text-sm font-medium text-gray-700" %>
-                <div class="mt-1 flex flex-wrap items-center gap-y-2">
-                  <%= datetime_select nil, :date, {
-                        start_year: 1925,
-                        end_year: 2125,
-                        default: form.object.date || Time.current,
-                        prefix: "practices[]",
-                        use_two_digit_numbers: true,
-                        include_seconds: false,
-                        date_separator: tag.span("/", class: "mx-1 text-gray-400"),
-                        datetime_separator: tag.span("às", class: "mx-2 text-sm text-gray-500"),
-                        time_separator: tag.span(":", class: "mx-1 text-gray-500")
-                      },
-                      {
-                        class: "rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500",
-                        readonly: !@old_practice
-                      } %>
-                </div>
-              </div>
-
-              <div>
-                <%= form.label :activity, 'Atividade', class: "block text-sm font-medium text-gray-700" %>
-                <%= select_tag "practices[][activity]",
-                      options_for_select(Event.suggested_activities.map { |type| [type.humanize, type] }, 
-                        form.object.activity.presence || 'treino'),
-                      {
-                        class: "activity-select form-select w-full mt-1 p-2 border rounded-md",
-                        onchange: "handleActivityChange(this)"
-                      } %>
-
-                <div class="custom-activity-wrapper mt-2" style="<%= form.object.activity.present? && !Event.suggested_activities.include?(form.object.activity) ? '' : 'display: none;' %>">
-                  <%= label_tag nil, "Digite a atividade:", class: "block text-sm font-medium text-gray-700" %>
-                  <%= text_field_tag "practices[]custom_activity", form.object.activity.presence && !Event.suggested_activities.include?(form.object.activity) ? form.object.activity : '', class: "custom-activity form-input w-full mt-1 p-2 border rounded-md", placeholder: "Ex: automático" %>
-                </div>
-
-                <div class="level-wrapper mt-2" style="display: none;">
-                  <label class="block text-sm font-medium text-gray-700">Nível</label>
-                  <select name="practices[][level]" class="level-select form-select w-full mt-1 p-2 border rounded-md">
-                    <option value="">Selecione o nível</option>
-                    <% Event::LEVELS.each do |level| %>
-                      <option value="<%= level %>" <%= "selected" if form.object.level == level %>><%= level %></option>
-                    <% end %>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700">Arma</label>
-                <select name="practices[][weapon_id]" class="form-select w-full mt-1 p-2 border rounded-md select2">
-                  <option value="">Selecione a Arma</option>
-                  <%= options_for_select(@weapons.map { |weapon| [ weapon.friendly_name, weapon.id ] }) %>
-                </select>
-              </div>
-
-              <%= link_to 'Caso não encontrou a arma clique aqui para criar uma nova',
-              new_weapon_path(return_to: @return_to),
-              class: 'text-blue-600 hover:text-blue-800 font-medium underline' %>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700">Quantidade de munição</label>
-                <input type="number" name="practices[][ammo_amount]" class="form-input w-full mt-1 p-2 border rounded-md">
-              </div>
-            </div>
-          </div>
-
-          <template id='weapon-wrapper-template'>
-            <div class="weapon-wrapper grid grid-cols-1 gap-4 mt-3 border-t border-gray-300 pt-4">
-              <div>
-                <%= form.label :date, 'Data e hora da prática', class: "block text-sm font-medium text-gray-700" %>
-                <div class="mt-1 flex flex-wrap items-center gap-y-2">
-                  <%= datetime_select nil, :date, {
-                        start_year: 1925,
-                        end_year: 2125,
-                        default: form.object.date || Time.current,
-                        prefix: "practices[]",
-                        use_two_digit_numbers: true,
-                        include_seconds: false,
-                        date_separator: tag.span("/", class: "mx-1 text-gray-400"),
-                        datetime_separator: tag.span("às", class: "mx-2 text-sm text-gray-500"),
-                        time_separator: tag.span(":", class: "mx-1 text-gray-500")
-                      },
-                      {
-                        class: "rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500",
-                        readonly: !@old_practice
-                      } %>
-                </div>
-              </div>
-
-              <div>
-                <%= form.label :activity, 'Atividade', class: "block text-sm font-medium text-gray-700" %>
-                <%= select_tag "practices[][activity]",
-                      options_for_select(Event.suggested_activities.map { |type| [type.humanize, type] }, 
-                        form.object.activity.presence || 'treino'),
-                      {
-                        class: "activity-select form-select w-full mt-1 p-2 border rounded-md",
-                        onchange: "handleActivityChange(this)"
-                      } %>
-
-                <div class="custom-activity-wrapper mt-2" style="<%= form.object.activity.present? && !Event.suggested_activities.include?(form.object.activity) ? '' : 'display: none;' %>">
-                  <%= label_tag nil, "Digite a atividade:", class: "block text-sm font-medium text-gray-700" %>
-                  <%= text_field_tag "practices[]custom_activity", form.object.activity.presence && !Event.suggested_activities.include?(form.object.activity) ? form.object.activity : '', class: "custom-activity form-input w-full mt-1 p-2 border rounded-md", placeholder: "Ex: automático" %>
-                </div>
-
-                <div class="level-wrapper mt-2" style="display: none;">
-                  <label class="block text-sm font-medium text-gray-700">Nível</label>
-                  <select name="practices[][level]" class="level-select form-select w-full mt-1 p-2 border rounded-md">
-                    <option value="">Selecione o nível</option>
-                    <% Event::LEVELS.each do |level| %>
-                      <option value="<%= level %>"><%= level %></option>
-                    <% end %>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700">Arma</label>
-                <select name="practices[][weapon_id]" class="form-select w-full mt-1 p-2 border rounded-md select2">
-                  <option value="">Selecione a Arma</option>
-                  <%= options_for_select(@weapons.map { |weapon| [ weapon.friendly_name, weapon.id ] }) %>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700">Quantidade de munição</label>
-                <input type="number" name="practices[][ammo_amount]" class="form-input w-full mt-1 p-2 border rounded-md">
-              </div>
-              <button data-action="nested-form#remove" class="text-red-600 hover:bg-red-100 px-4 py-2 border border-red-600 rounded-md transition-all w-fit">Remover</button>
-            </div>
-          </template>
-          <button data-action="nested-form#add" class="mt-4 text-red-600 hover:bg-red-100 px-4 py-2 border border-red-600 rounded-md transition-all">Adicionar outra atividade</button>
-        </fieldset>
-      </div>
-      <%= hidden_field_tag :old_practice, @old_practice if @old_practice.present? %>
-
-      <div class="mt-6 flex justify-between">
-        <%= link_to 'Voltar', safe_return_path(params[:return_to], root_path), class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center transition-all" %>
-        <%= form.submit "Registrar a Habitualidade", class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
-      </div>
+<div class="page-head">
+  <div>
+    <%= link_to safe_return_path(params[:return_to], root_path), class: "back-link" do %>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      Voltar
     <% end %>
+    <h1>Criar Habitualidade</h1>
+    <p>Registre uma ou mais práticas de treino ou competição.</p>
   </div>
 </div>
+
+<%= form_with(model: @event, url: events_path, local: true, class: "form-card wide") do |form| %>
+  <%= hidden_field_tag :return_to, params[:return_to] if params[:return_to].present? %>
+  <% if @event.errors.any? %>
+    <div class="error-summary">
+      <strong><%= pluralize(@event.errors.count, "error") %> prevented this event from being saved:</strong>
+      <ul>
+        <% @event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-6" data-controller="nested-form">
+    <fieldset class="fieldset">
+      <legend class="legend">Praticante</legend>
+      <div class="field">
+        <%= form.label :partner_id, class: "label" %>
+        <%= form.collection_select :partner_id,
+                                   @partners,
+                                   :id,
+                                   :friendly_name,
+                                   { prompt: "Selecione o CR do atirador", selected: form.object.partner_id || params[:partner_id] },
+                                   {
+                                      class: "select select2 partner-select",
+                                      readonly: !@old_practice,
+                                      data: { action: "change->nested-form#updateWeapons" }
+                                   } %>
+        <% if @partners.present? && params[:partner_id].present? %>
+          <span class="selected-partner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9.5 12l1.8 1.8L15 10"></path><circle cx="12" cy="12" r="9"></circle></svg>
+            <%= @partners.first.full_name %>
+          </span>
+        <% end %>
+      </div>
+
+      <%= link_to 'Caso não encontrou o sócio clique aqui para criar um novo', new_partner_path, class: 'hint' if @old_practice %>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <legend class="legend">Práticas</legend>
+      <div id="weapons" class="flex flex-col gap-4">
+        <div class="weapon-wrapper practice-card">
+          <div class="field">
+            <%= form.label :date, 'Data e hora da prática', class: "label" %>
+            <div class="date-row">
+              <%= datetime_select nil, :date, {
+                    start_year: 1925,
+                    end_year: 2125,
+                    default: form.object.date || Time.current,
+                    prefix: "practices[]",
+                    use_two_digit_numbers: true,
+                    include_seconds: false,
+                    date_separator: tag.span("/", class: "mx-1 text-gray-400"),
+                    datetime_separator: tag.span("às", class: "mx-2 text-sm text-gray-500"),
+                    time_separator: tag.span(":", class: "mx-1 text-gray-500")
+                  },
+                  {
+                    class: "rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500",
+                    readonly: !@old_practice
+                  } %>
+            </div>
+          </div>
+
+          <div class="field">
+            <%= form.label :activity, 'Atividade', class: "label" %>
+            <%= select_tag "practices[][activity]",
+                  options_for_select(Event.suggested_activities.map { |type| [type.humanize, type] },
+                    form.object.activity.presence || 'treino'),
+                  {
+                    class: "activity-select select",
+                    onchange: "handleActivityChange(this)"
+                  } %>
+
+            <div class="custom-activity-wrapper mt-2" style="<%= form.object.activity.present? && !Event.suggested_activities.include?(form.object.activity) ? '' : 'display: none;' %>">
+              <%= label_tag nil, "Digite a atividade:", class: "label" %>
+              <%= text_field_tag "practices[]custom_activity", form.object.activity.presence && !Event.suggested_activities.include?(form.object.activity) ? form.object.activity : '', class: "custom-activity input", placeholder: "Ex: automático" %>
+            </div>
+
+            <div class="level-wrapper mt-2" style="display: none;">
+              <label class="label">Nível</label>
+              <select name="practices[][level]" class="level-select select">
+                <option value="">Selecione o nível</option>
+                <% Event::LEVELS.each do |level| %>
+                  <option value="<%= level %>" <%= "selected" if form.object.level == level %>><%= level %></option>
+                <% end %>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Arma</label>
+            <select name="practices[][weapon_id]" class="select select2">
+              <option value="">Selecione a Arma</option>
+              <%= options_for_select(@weapons.map { |weapon| [ weapon.friendly_name, weapon.id ] }) %>
+            </select>
+          </div>
+
+          <%= link_to 'Caso não encontrou a arma clique aqui para criar uma nova',
+          new_weapon_path(return_to: @return_to),
+          class: 'hint' %>
+
+          <div class="field">
+            <label class="label">Quantidade de munição</label>
+            <input type="number" name="practices[][ammo_amount]" class="input">
+          </div>
+        </div>
+      </div>
+
+      <template id='weapon-wrapper-template'>
+        <div class="weapon-wrapper practice-card mt-3">
+          <div class="field">
+            <%= form.label :date, 'Data e hora da prática', class: "label" %>
+            <div class="date-row">
+              <%= datetime_select nil, :date, {
+                    start_year: 1925,
+                    end_year: 2125,
+                    default: form.object.date || Time.current,
+                    prefix: "practices[]",
+                    use_two_digit_numbers: true,
+                    include_seconds: false,
+                    date_separator: tag.span("/", class: "mx-1 text-gray-400"),
+                    datetime_separator: tag.span("às", class: "mx-2 text-sm text-gray-500"),
+                    time_separator: tag.span(":", class: "mx-1 text-gray-500")
+                  },
+                  {
+                    class: "rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500",
+                    readonly: !@old_practice
+                  } %>
+            </div>
+          </div>
+
+          <div class="field">
+            <%= form.label :activity, 'Atividade', class: "label" %>
+            <%= select_tag "practices[][activity]",
+                  options_for_select(Event.suggested_activities.map { |type| [type.humanize, type] },
+                    form.object.activity.presence || 'treino'),
+                  {
+                    class: "activity-select select",
+                    onchange: "handleActivityChange(this)"
+                  } %>
+
+            <div class="custom-activity-wrapper mt-2" style="<%= form.object.activity.present? && !Event.suggested_activities.include?(form.object.activity) ? '' : 'display: none;' %>">
+              <%= label_tag nil, "Digite a atividade:", class: "label" %>
+              <%= text_field_tag "practices[]custom_activity", form.object.activity.presence && !Event.suggested_activities.include?(form.object.activity) ? form.object.activity : '', class: "custom-activity input", placeholder: "Ex: automático" %>
+            </div>
+
+            <div class="level-wrapper mt-2" style="display: none;">
+              <label class="label">Nível</label>
+              <select name="practices[][level]" class="level-select select">
+                <option value="">Selecione o nível</option>
+                <% Event::LEVELS.each do |level| %>
+                  <option value="<%= level %>"><%= level %></option>
+                <% end %>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Arma</label>
+            <select name="practices[][weapon_id]" class="select select2">
+              <option value="">Selecione a Arma</option>
+              <%= options_for_select(@weapons.map { |weapon| [ weapon.friendly_name, weapon.id ] }) %>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label">Quantidade de munição</label>
+            <input type="number" name="practices[][ammo_amount]" class="input">
+          </div>
+          <button data-action="nested-form#remove" class="btn btn-danger btn-sm w-fit">Remover</button>
+        </div>
+      </template>
+      <button data-action="nested-form#add" class="btn btn-secondary mt-4">Adicionar outra atividade</button>
+    </fieldset>
+  </div>
+  <%= hidden_field_tag :old_practice, @old_practice if @old_practice.present? %>
+
+  <div class="form-actions">
+    <%= link_to 'Voltar', safe_return_path(params[:return_to], root_path), class: "btn btn-ghost" %>
+    <div class="right">
+      <%= form.submit "Registrar a Habitualidade", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>
+
 <script>
   function handleActivityChange(selectElement) {
     syncActivityFields(selectElement.closest('.weapon-wrapper'), true);

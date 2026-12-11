@@ -21,7 +21,7 @@ class WeaponsController < ApplicationController
       respond_to do |format|
         format.html do
           flash[:notice] = "Registros criados com sucesso."
-          redirect_to params[:weapon][:return_to].presence || root_path, notice: "Arma criada com sucesso."
+          redirect_to helpers.safe_return_path(params.dig(:weapon, :return_to), root_path), notice: "Arma criada com sucesso."
         end
         format.json { render json: @weapon, status: :created }
       end
@@ -66,7 +66,7 @@ class WeaponsController < ApplicationController
     if params[:partner_id].present?
       redirect_to partner_path(params[:partner_id]), notice: "Arma atualizada com sucesso."
     else
-      redirect_to last_weapons_records_path(partner_id: @weapon.partner.id)
+      redirect_to last_records_path(tab: "armas"), notice: "Arma atualizada com sucesso."
     end
   end
 

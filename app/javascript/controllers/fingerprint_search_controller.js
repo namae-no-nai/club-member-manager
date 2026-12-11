@@ -83,34 +83,33 @@ export default class extends Controller {
 
     createPartnerCard(partner, rank) {
         const card = document.createElement('div')
-        card.className = 'bg-white border border-gray-300 rounded-md p-4 hover:border-red-600 transition duration-200 shadow-sm'
+        card.className = 'result-card'
 
         const scorePercentage = Math.round(partner.score)
-        const scoreColor = scorePercentage >= 80 ? 'text-green-600' : scorePercentage >= 60 ? 'text-yellow-600' : 'text-orange-600'
+        const scoreBadgeClass = scorePercentage >= 80 ? 'badge-green' : scorePercentage >= 60 ? 'badge-amber' : 'badge-red'
 
         // Header section
         const headerDiv = document.createElement('div')
-        headerDiv.className = 'flex justify-between items-start mb-4'
+        headerDiv.className = 'result-head'
 
         const headerContent = document.createElement('div')
-        headerContent.className = 'flex-1'
 
         const badgeContainer = document.createElement('div')
         badgeContainer.className = 'flex items-center gap-2 mb-2'
 
         const rankBadge = document.createElement('span')
-        rankBadge.className = 'inline-block bg-red-600 text-white text-sm font-bold px-3 py-1 rounded-full'
+        rankBadge.className = 'badge badge-gray'
         rankBadge.textContent = `#${rank}`
 
         const scoreBadge = document.createElement('span')
-        scoreBadge.className = `text-sm ${scoreColor} font-semibold`
+        scoreBadge.className = `badge ${scoreBadgeClass}`
         scoreBadge.textContent = `Score ${scorePercentage}`
 
         badgeContainer.appendChild(rankBadge)
         badgeContainer.appendChild(scoreBadge)
 
-        const nameHeading = document.createElement('h3')
-        nameHeading.className = 'text-lg font-bold text-gray-800'
+        const nameHeading = document.createElement('div')
+        nameHeading.className = 'result-name'
         nameHeading.textContent = partner.name
 
         headerContent.appendChild(badgeContainer)
@@ -119,38 +118,35 @@ export default class extends Controller {
 
         // Details grid
         const detailsGrid = document.createElement('div')
-        detailsGrid.className = 'grid grid-cols-2 gap-4 text-sm'
+        detailsGrid.className = 'result-grid'
 
-        // CPF field
         const cpfDiv = document.createElement('div')
-        const cpfLabel = document.createElement('span')
-        cpfLabel.className = 'text-sm text-gray-700 font-medium'
-        cpfLabel.textContent = 'CPF: '
-        const cpfValue = document.createElement('span')
-        cpfValue.className = 'text-sm text-gray-900'
+        const cpfLabel = document.createElement('div')
+        cpfLabel.className = 'k'
+        cpfLabel.textContent = 'CPF'
+        const cpfValue = document.createElement('div')
+        cpfValue.className = 'v'
         cpfValue.textContent = this.formatCPF(partner.cpf)
         cpfDiv.appendChild(cpfLabel)
         cpfDiv.appendChild(cpfValue)
 
-        // CR field
         const crDiv = document.createElement('div')
-        const crLabel = document.createElement('span')
-        crLabel.className = 'text-sm text-gray-700 font-medium'
-        crLabel.textContent = 'CR: '
-        const crValue = document.createElement('span')
-        crValue.className = 'text-sm text-gray-900'
+        const crLabel = document.createElement('div')
+        crLabel.className = 'k'
+        crLabel.textContent = 'CR'
+        const crValue = document.createElement('div')
+        crValue.className = 'v'
         crValue.textContent = partner.registry_certificate || 'N/A'
         crDiv.appendChild(crLabel)
         crDiv.appendChild(crValue)
 
-        // Filiation number field
         const filiationDiv = document.createElement('div')
         filiationDiv.className = 'col-span-2'
-        const filiationLabel = document.createElement('span')
-        filiationLabel.className = 'text-sm text-gray-700 font-medium'
-        filiationLabel.textContent = 'Número de Filiação: '
-        const filiationValue = document.createElement('span')
-        filiationValue.className = 'text-sm text-gray-900'
+        const filiationLabel = document.createElement('div')
+        filiationLabel.className = 'k'
+        filiationLabel.textContent = 'Número de Filiação'
+        const filiationValue = document.createElement('div')
+        filiationValue.className = 'v'
         filiationValue.textContent = partner.filiation_number || 'N/A'
         filiationDiv.appendChild(filiationLabel)
         filiationDiv.appendChild(filiationValue)
@@ -161,14 +157,26 @@ export default class extends Controller {
 
         // Action section
         const actionDiv = document.createElement('div')
-        actionDiv.className = 'mt-4 pt-4 border-t border-gray-200'
+        actionDiv.className = 'result-actions'
 
         const detailsLink = document.createElement('a')
         detailsLink.href = `/partners/${partner.id}`
-        detailsLink.className = 'inline-block w-full text-center px-4 py-2 bg-red-600 text-white rounded-md shadow-md hover:bg-red-700 transition'
+        detailsLink.className = 'btn btn-secondary btn-sm'
         detailsLink.textContent = 'Ver Detalhes do Sócio'
 
+        const eventLink = document.createElement('a')
+        eventLink.href = `/events/new?partner_id=${partner.id}&return_to=/partners/${partner.id}`
+        eventLink.className = 'btn btn-primary btn-sm'
+        eventLink.textContent = 'Registrar Habitualidade'
+
+        const weaponLink = document.createElement('a')
+        weaponLink.href = `/weapons/new?partner_id=${partner.id}&return_to=/partners/${partner.id}`
+        weaponLink.className = 'btn btn-secondary btn-sm'
+        weaponLink.textContent = 'Registrar Arma'
+
         actionDiv.appendChild(detailsLink)
+        actionDiv.appendChild(eventLink)
+        actionDiv.appendChild(weaponLink)
 
         // Assemble the card
         card.appendChild(headerDiv)
@@ -189,4 +197,3 @@ export default class extends Controller {
         this.performSearch()
     }
 }
-

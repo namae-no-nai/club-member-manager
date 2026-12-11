@@ -79,7 +79,7 @@ class EventsController < ApplicationController
       end
     end
 
-    redirect_to params[:return_to].presence || root_path, notice: "Registros criados com sucesso."
+    redirect_to helpers.safe_return_path(params[:return_to], root_path), notice: "Registros criados com sucesso."
   end
 
   def edit

@@ -28,9 +28,8 @@ class PartnersController < ApplicationController
   def create
     @partner = Partner.new(partner_params)
     if @partner.save
-      redirect_to params[:return_to] if params[:return_to].present?
-
-      render partner_path(@partner)
+      redirect_to helpers.safe_return_path(params[:return_to], partner_path(@partner)),
+        notice: "Sócio criado com sucesso."
     else
       render :new
     end
