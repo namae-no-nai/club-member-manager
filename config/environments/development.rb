@@ -61,6 +61,7 @@ Rails.application.configure do
   # Annotate rendered view with file names.
   config.action_view.annotate_rendered_view_with_filenames = true
   config.action_controller.raise_on_missing_callback_actions = true
+  config.action_dispatch.verbose_redirect_logs = true
   config.hosts.clear
 
   config.webauthn_origin = "http://localhost:3000"

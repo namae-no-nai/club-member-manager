@@ -31,7 +31,7 @@ class PartnersController < ApplicationController
       redirect_to helpers.safe_return_path(params[:return_to], partner_path(@partner)),
         notice: "Sócio criado com sucesso."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 

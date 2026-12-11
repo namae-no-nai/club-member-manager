@@ -8,7 +8,7 @@ Bundler.require(*Rails.groups)
 
 module ClubMemberManager
   class Application < Rails::Application
-    config.load_defaults 8.0
+    config.load_defaults 8.1
 
 
     config.i18n.default_locale = :'pt-BR'
