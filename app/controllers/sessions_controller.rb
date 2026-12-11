@@ -7,12 +7,12 @@ class SessionsController < ApplicationController
 
   def create
     @partner = Partner.find(params[:partner_id])
-    
+
     allow_credentials = @partner.credentials.map do |cred|
      {
       id: Base64.urlsafe_encode64(cred.webauthn_id, padding: false),
-      type: 'public-key',
-      transports: ['usb']
+      type: "public-key",
+      transports: [ "usb" ]
     }
     end
 
@@ -21,12 +21,12 @@ class SessionsController < ApplicationController
         partner: @partner,
         request: request
       ).call
-      
+
       session[:current_registration] = {
         challenge: create_options.challenge,
         partner_attributes: @partner.attributes
       }
-  
+
       respond_to do |format|
         format.json { render json: create_options }
       end
@@ -45,7 +45,7 @@ class SessionsController < ApplicationController
     }
 
     respond_to do |format|
-      format.json { render json: { publicKey: get_options } } 
+      format.json { render json: { publicKey: get_options } }
     end
   end
 

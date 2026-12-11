@@ -50,9 +50,9 @@ class WeaponTest < ActiveSupport::TestCase
     assert_equal "ALLP", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: entry["nome"])
   end
 
-  test "suggests ALLR for espingarda lisa with Anexo F caliber" do
+  test "espingarda ignores the caliber and classifies repetition as permitida" do
     entry = WeaponCaliberCatalog.entries.find { |e| e["anexo"] == "F" }
-    assert_equal "ALLR", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: entry["nome"])
+    assert_equal "ALLP", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: entry["nome"])
   end
 
   test ".357 MAG is ACRR for short raiada and ALRP for long raiada" do
@@ -70,12 +70,81 @@ class WeaponTest < ActiveSupport::TestCase
     assert_equal "ALRSP", suggestion(weapon_type: "carabina", bore_type: "raiada", caliber: ".22 LR", action: "semi-automático")
   end
 
-  test ".22 Short semi-automático long raiada is ALRP" do
+  test ".22 Short carabina semi-automático still follows the caliber" do
     assert_equal "ALRP", suggestion(weapon_type: "carabina", bore_type: "raiada", caliber: ".22 Short", action: "semi-automático")
   end
 
-  test "no suggestion for pistola raiada with Anexo A caliber" do
-    assert_nil suggestion(weapon_type: "pistola", bore_type: "raiada", caliber: ".38 SPL")
+  test "semi-automático classifies espingarda as restrita but carabina follows the caliber" do
+    entry = WeaponCaliberCatalog.entries.find { |e| e["anexo"] == "E" }
+
+    assert_equal "ALLP", suggestion(weapon_type: "carabina", bore_type: "lisa", caliber: entry["nome"], action: "semi-automático")
+    assert_equal "ALLR", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: entry["nome"], action: "semi-automático")
+  end
+
+  test "semi-automático raiada splits carabina and espingarda" do
+    assert_equal "ALRP", suggestion(weapon_type: "carabina", bore_type: "raiada", caliber: ".22 Short", action: "semi-automático")
+    assert_equal "ALRR", suggestion(weapon_type: "espingarda", bore_type: "raiada", caliber: ".22 Short", action: "semi-automático")
+  end
+
+  test "espingarda semi-automático with caliber outside catalog uses the bore" do
+    assert_equal "ALLR", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: "calibre inventado", action: "semi-automático")
+    assert_equal "ALRR", suggestion(weapon_type: "espingarda", bore_type: "raiada", caliber: "calibre inventado", action: "semi-automático")
+  end
+
+  test "carabina with caliber outside catalog has no suggestion" do
+    assert_nil suggestion(weapon_type: "carabina", bore_type: "raiada", caliber: "calibre inventado", action: "semi-automático")
+  end
+
+  test ".22 LR long raiada semi-automático stays ALRSP for espingarda" do
+    assert_equal "ALRSP", suggestion(weapon_type: "espingarda", bore_type: "raiada", caliber: ".22 LR", action: "semi-automático")
+  end
+
+  test "semi-automático long raiada with an ALRR caliber stays ALRR" do
+    assert_equal "ALRR", suggestion(weapon_type: "carabina", bore_type: "raiada", caliber: "9x19mm", action: "semi-automático")
+  end
+
+  test "semi-automático does not change short weapon groups" do
+    assert_equal "ACLP", suggestion(weapon_type: "pistola", bore_type: "lisa", caliber: ".38 SPL", action: "semi-automático")
+    assert_equal "ACRR", suggestion(weapon_type: "revolver", bore_type: "raiada", caliber: "9x19mm", action: "semi-automático")
+  end
+
+  test "pistola raiada with Anexo A caliber is still ACLP" do
+    assert_equal "ACLP", suggestion(weapon_type: "pistola", bore_type: "raiada", caliber: ".38 SPL")
+  end
+
+  test "revolver ignores the bore type for the short group" do
+    assert_equal "ACLP", suggestion(weapon_type: "revolver", bore_type: "raiada", caliber: ".38 SPL")
+    assert_equal "ACRR", suggestion(weapon_type: "revolver", bore_type: "lisa", caliber: "9x19mm")
+  end
+
+  test "carabina uses the selected bore type for the long group" do
+    assert_equal "ALLP", suggestion(weapon_type: "carabina", bore_type: "lisa", caliber: ".22 Short")
+    assert_equal "ALLR", suggestion(weapon_type: "carabina", bore_type: "lisa", caliber: "9x19mm")
+  end
+
+  test "espingarda ignores the caliber when classifying permitida" do
+    assert_equal "ALLP", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: "9x19mm")
+    assert_equal "ALRP", suggestion(weapon_type: "espingarda", bore_type: "raiada", caliber: "9x19mm")
+  end
+
+  test "espingarda semi-automático is restrita even for a permitido caliber" do
+    entry = WeaponCaliberCatalog.entries.find { |e| e["anexo"] == "E" }
+
+    assert_equal "ALLR", suggestion(weapon_type: "espingarda", bore_type: "lisa", caliber: entry["nome"], action: "semi-automático")
+  end
+
+  test ".22 LR semi-automático is ALRSP regardless of the bore" do
+    %w[carabina espingarda].each do |type|
+      %w[lisa raiada].each do |bore|
+        assert_equal "ALRSP", suggestion(weapon_type: type, bore_type: bore, caliber: ".22 LR", action: "semi-automático")
+      end
+    end
+  end
+
+  test "form catalog exposes the use of each caliber" do
+    entry = WeaponCaliberCatalog.as_json_for_form.find { |e| e["nome"] == ".38 SPL" && e["porte"] == "curta" }
+
+    assert_equal "permitido", entry["uso"]
   end
 
   test "no suggestion for caliber outside the catalog" do
@@ -99,6 +168,13 @@ class WeaponTest < ActiveSupport::TestCase
 
   test "authorized_use diverging from the group still saves" do
     assert build_weapon(weapon_group: "ACRR", authorized_use: "permitido").save
+  end
+
+  test "authorized_use_for_group is restrito for groups ending in R" do
+    assert_equal "restrito", Weapon.authorized_use_for_group("ACRR")
+    assert_equal "restrito", Weapon.authorized_use_for_group("ALRR")
+    assert_equal "permitido", Weapon.authorized_use_for_group("ACLP")
+    assert_equal "permitido", Weapon.authorized_use_for_group("ALRSP")
   end
 
   test "update of legacy weapon without group and with free caliber saves" do

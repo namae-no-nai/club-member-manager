@@ -112,7 +112,7 @@
         <div>
           <%= form.label :weapon_group, 'Grupo da arma', class: "block text-sm font-medium text-gray-700" %>
           <%= form.select :weapon_group,
-              Weapon::WEAPON_GROUPS,
+              Weapon.weapon_group_options,
               { include_blank: true },
               class: "form-select w-full mt-1 p-2 border rounded-md",
               data: { weapon_group_target: "group", action: "change->weapon-group#groupChanged" } %>

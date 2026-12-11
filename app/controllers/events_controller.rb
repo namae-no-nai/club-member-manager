@@ -43,8 +43,8 @@ class EventsController < ApplicationController
       "SELECT * FROM (
         SELECT RANK() OVER(PARTITION BY weapon_id ORDER BY date ASC) as ranking, * FROM events
       ) ranked_events
-      WHERE partner_id = ? AND date BETWEEN ? AND ?",
-      @partner.id, start_date, end_date
+      WHERE partner_id = ? AND date >= ? AND date < ?",
+      @partner.id, start_date, end_date + 1.day
     ]).group_by(&:weapon)
   end
 
@@ -126,13 +126,13 @@ class EventsController < ApplicationController
 
   def update_event_params
     params.require(:event).permit(
-      :partner_id, :date, :weapon_id, :activity, :ammo_amount
+      :partner_id, :date, :weapon_id, :activity, :ammo_amount, :level
     )
   end
 
   def practices_params
     params.permit(:authenticity_token, :commit,
-      practices: [ :date, :weapon_id, :activity, :ammo_amount ]
+      practices: [ :date, :weapon_id, :activity, :ammo_amount, :level ]
     )[:practices]
   end
 

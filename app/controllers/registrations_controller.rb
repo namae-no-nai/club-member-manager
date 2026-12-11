@@ -13,7 +13,7 @@ class RegistrationsController < ApplicationController
       partner: @partner,
       request: request
     ).call
-    
+
     session[:current_registration] = {
       challenge: create_options.challenge,
       partner_attributes: @partner.attributes
@@ -32,12 +32,12 @@ class RegistrationsController < ApplicationController
 
     partner = if partner_id.present?
                 Partner.find_by(id: partner_id) || Partner.new(partner_attributes)
-              else
+    else
                 Partner.new(partner_attributes)
-              end
+    end
 
     begin
-      webauthn_credential.verify( session[:current_registration]["challenge"], user_verification: false )
+      webauthn_credential.verify(session[:current_registration]["challenge"], user_verification: false)
 
       partner.credentials.build(
         webauthn_id: webauthn_credential.raw_id,

@@ -36,7 +36,7 @@ class RecordsController < ApplicationController
   def fetch_filtered_events
     if params[:search].present?
       search_term = "%#{params[:search].downcase}%"
-      return Event.joins(:partner)
+      Event.joins(:partner)
            .where("LOWER(partners.full_name) LIKE ?", search_term)
            .order(created_at: :desc)
            .page(params[:page]).per(10)
@@ -50,4 +50,3 @@ class RecordsController < ApplicationController
     end
   end
 end
-

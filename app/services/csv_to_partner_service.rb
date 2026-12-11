@@ -1,4 +1,4 @@
-require 'csv'
+require "csv"
 
 class CsvToPartnerService
   MAPPING = {
@@ -21,7 +21,6 @@ class CsvToPartnerService
         col_sep: ",",
         encoding: "bom|utf-8"
       ) do |row|
-
       attributes = {}
 
       row.headers.each do |header|
@@ -45,7 +44,7 @@ class CsvToPartnerService
   private
 
   def parse_date(value)
-    return nil unless value.is_a?(String) && [8, 10].include?(value.length)
+    return nil unless value.is_a?(String) && [ 8, 10 ].include?(value.length)
 
     value.length == 8 ? parse_short_date(value) : parse_long_date(value)
   end

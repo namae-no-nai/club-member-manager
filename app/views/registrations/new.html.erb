@@ -1,10 +1,10 @@
 <div class="flex justify-center items-center min-h-screen">
-  <div class="w-full max-w-2xl">
+  <div class="w-full max-w-6xl">
     <div class="text-center mb-6">
       <h1 class="text-3xl font-bold text-red-600">Registrar Praticante</h1>
     </div>
 
-    <%= form_with(model: @partner, url: registrations_path, local: false, data: { controller: 'new-registration', action: "ajax:success->new-registration#create ajax:error->new-registration#error"}, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-lg mx-auto") do |form| %>
+    <%= form_with(model: @partner, url: registrations_path, local: false, data: { controller: 'new-registration', action: "ajax:success->new-registration#create ajax:error->new-registration#error"}, class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-3xl mx-auto") do |form| %>
       <% if @partner.errors.any? %>
         <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
           <strong class="font-bold"><%= pluralize(@partner.errors.count, "error") %> prevented this event from being saved:</strong>
@@ -16,43 +16,59 @@
         </div>
       <% end %>
 
-      <div class="grid grid-cols-1 gap-4" data-controller="nested-form">
-        <div>
-          <%= form.label :full_name, 'Nome completo', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :full_name, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
+      <div class="grid grid-cols-1 gap-6" data-controller="nested-form">
+        <fieldset class="border border-gray-300 rounded-md p-4">
+          <legend class="px-2 text-lg font-semibold text-gray-700">Dados pessoais</legend>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <%= form.label :full_name, 'Nome completo', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :full_name, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
 
-        <div>
-          <%= form.label :cpf, 'CPF', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :cpf, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
+            <div>
+              <%= form.label :cpf, 'CPF', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :cpf, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
+          </div>
+        </fieldset>
 
-        <div>
-          <%= form.label :registry_certificate, 'CR', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :registry_certificate, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+          <legend class="px-2 text-lg font-semibold text-gray-700">Registro</legend>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <%= form.label :registry_certificate, 'CR', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :registry_certificate, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
 
-        <div>
-          <%= form.label :registry_certificate_expiration_date, 'Data de expiração CR', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.date_select :registry_certificate_expiration_date, start_year: 1925, end_year: 2125, use_two_digit_numbers: true, class: "form-input w-full mt-1 p-2 border rounded-md" %>
-        </div>
-        <div>
-          <%= form.label :address, 'Endereço', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :address, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
-        <div>
-          <%= form.label :filiation_number, 'Número de filiação', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :filiation_number, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
-        </div>
-        <div>
-          <%= form.label :first_filiation_date, 'Data da primeira filiação', class: "block text-sm font-medium text-gray-700" %>
-          <%= form.date_select :first_filiation_date, start_year: 1925, end_year: 2125, use_two_digit_numbers: true, class: "form-input w-full mt-1 p-2 border rounded-md" %>
-        </div>
+            <div>
+              <%= form.label :registry_certificate_expiration_date, 'Data de expiração CR', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.date_select :registry_certificate_expiration_date, start_year: 1925, end_year: 2125, use_two_digit_numbers: true, class: "form-input w-full mt-1 p-2 border rounded-md" %>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="border border-gray-300 rounded-md p-4">
+          <legend class="px-2 text-lg font-semibold text-gray-700">Filiação e endereço</legend>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <%= form.label :address, 'Endereço', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :address, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
+            <div>
+              <%= form.label :filiation_number, 'Número de filiação', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :filiation_number, class: "form-input w-full mt-1 p-2 border rounded-md text-gray-700" %>
+            </div>
+            <div>
+              <%= form.label :first_filiation_date, 'Data da primeira filiação', class: "block text-sm font-medium text-gray-700" %>
+              <%= form.date_select :first_filiation_date, start_year: 1925, end_year: 2125, use_two_digit_numbers: true, class: "form-input w-full mt-1 p-2 border rounded-md" %>
+            </div>
+          </div>
+        </fieldset>
       </div>
 
       <div class="mt-6 flex justify-between">
+        <%= link_to 'Voltar', new_session_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center transition-all" %>
         <%= form.submit "Registrar Praticante", class: "bg-red-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-red-700 transition" %>
-        <%= link_to 'Voltar', new_session_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center ml-4 transition-all" %>
       </div>
     <% end %>
   </div>

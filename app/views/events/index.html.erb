@@ -1,5 +1,5 @@
-<div class="min-h-screen flex flex-col items-center justify-center bg-gray-100 space-y-12">
-  <div class="flex space-x-12">
+<div class="min-h-screen flex flex-col items-center justify-center bg-gray-100 space-y-10 px-6">
+  <div class="flex flex-wrap justify-center gap-8">
     <%= link_to fingerprint_verifications_path, class: "block text-center" do %>
       <button class="w-40 h-40 bg-red-500 text-white rounded-lg shadow-lg hover:bg-red-600 transition duration-300">
         Encontrar sócio pela biometria
@@ -17,15 +17,29 @@
         Registrar Arma
       </button>
     <% end %>
-
-    <%= link_to filter_events_path, class: "block text-center" do %>
-      <button class="w-40 h-40 border-2 border-red-500 bg-white text-black rounded-lg shadow-lg hover:bg-red-100 transition duration-300">
-        Gerar PDF
-      </button>
-    <% end %>
   </div>
 
-  <div class="flex space-x-12">
+  <section class="w-full max-w-3xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-wider text-gray-500">
+      Documentos
+    </h2>
+
+    <div class="flex flex-wrap justify-center gap-8">
+      <%= link_to filter_events_path, class: "block text-center" do %>
+        <button class="w-40 h-40 border-2 border-red-500 bg-white text-black rounded-lg shadow-lg hover:bg-red-100 transition duration-300">
+          Gerar PDF
+        </button>
+      <% end %>
+
+      <%= link_to csv_filter_path, class: "block text-center" do %>
+        <button class="w-40 h-40 border-2 border-red-500 bg-white text-black rounded-lg shadow-lg hover:bg-red-100 transition duration-300">
+          Gerar CSV
+        </button>
+      <% end %>
+    </div>
+  </section>
+
+  <div class="flex flex-wrap justify-center gap-8">
     <%= link_to last_records_path, class: "block text-center" do %>
       <button class="w-80 h-20 bg-yellow-500 text-black rounded-lg shadow-lg hover:bg-yellow-100 transition duration-300">
         Listar e editar Sócios, Habitualidades e Armas

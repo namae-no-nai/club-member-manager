@@ -137,6 +137,7 @@ pt-BR:
     pm: "PM"
     formats:
       default: "%a, %d de %B de %Y, %H:%M:%S %z"
+      event: "%d/%m/%Y %H:%M"
       long: "%d de %B de %Y, %H:%M"
       short: "%d de %B, %H:%M"
 

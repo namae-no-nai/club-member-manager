@@ -6,6 +6,15 @@ class Weapon < ApplicationRecord
   ].freeze
 
   WEAPON_GROUPS = %w[ACLP ACRR ALRP ALRSP ALRR ALLP ALLR].freeze
+  WEAPON_GROUP_DESCRIPTIONS = {
+    "ACLP" => "Arma curta lisa permitida",
+    "ACRR" => "Arma curta raiada restrita",
+    "ALRP" => "Arma longa raiada permitida",
+    "ALRSP" => "Arma longa raiada semi-automática permitida",
+    "ALRR" => "Arma longa raiada restrita",
+    "ALLP" => "Arma longa lisa permitida",
+    "ALLR" => "Arma longa lisa restrita"
+  }.freeze
   RIMFIRE_SEMI_AUTO_CALIBER = ".22 LR".freeze
   SEMI_AUTO_ACTION = "semi-automático".freeze
 
@@ -61,20 +70,63 @@ class Weapon < ApplicationRecord
   end
 
   def suggested_weapon_group
-    entry = WeaponCaliberCatalog.find(caliber: caliber, porte: porte, alma: bore_type)
-    return unless entry
-    return "ALRSP" if alrsp?(entry)
+    return if weapon_type.blank?
 
-    entry["grupo"]
+    case weapon_type
+    when "pistola", "revolver"
+      short_weapon_group
+    when "carabina"
+      carabina_weapon_group
+    when "espingarda"
+      espingarda_weapon_group
+    end
   end
 
   def self.suggested_actions
     SUGGESTED_ACTIONS
   end
 
+  def self.weapon_group_options
+    WEAPON_GROUPS.map do |group|
+      [ "#{group} - #{WEAPON_GROUP_DESCRIPTIONS.fetch(group)}", group ]
+    end
+  end
+
+  def self.authorized_use_for_group(group)
+    group.to_s.end_with?("R") ? "restrito" : "permitido"
+  end
+
   private
 
-  def alrsp?(entry)
-    entry["grupo"] == "ALRP" && caliber == RIMFIRE_SEMI_AUTO_CALIBER && action == SEMI_AUTO_ACTION
+  def short_weapon_group
+    WeaponCaliberCatalog.find(caliber: caliber, porte: "curta")&.fetch("grupo")
+  end
+
+  def carabina_weapon_group
+    return "ALRSP" if alrsp?
+
+    entry = WeaponCaliberCatalog.find(caliber: caliber, porte: "longa")
+    return unless entry
+
+    long_weapon_group(entry["uso"])
+  end
+
+  def espingarda_weapon_group
+    return "ALRSP" if alrsp?
+
+    long_weapon_group(action == SEMI_AUTO_ACTION ? "restrito" : "permitido")
+  end
+
+  def alrsp?
+    caliber == RIMFIRE_SEMI_AUTO_CALIBER &&
+      action == SEMI_AUTO_ACTION
+  end
+
+  def long_weapon_group(uso)
+    return if bore_type.blank?
+
+    prefix = bore_type == "lisa" ? "ALL" : "ALR"
+    suffix = uso == "restrito" ? "R" : "P"
+    "#{prefix}#{suffix}"
   end
 end

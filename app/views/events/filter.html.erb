@@ -1,13 +1,13 @@
 <div class="flex justify-center items-center min-h-screen">
   <div class="w-full max-w-2xl">
-    <h1 class="text-3xl font-bold text-red-600 mb-6 text-center">Filtrar e Gerar PDF</h1>
+    <h1 class="text-3xl font-bold text-red-600 mb-6 text-center">Filtrar e Gerar Documento</h1>
     <%= form_with(
         url: generate_pdf_events_path,
         method: :get,
         local: true,
-        html: { target: "_blank", onsubmit: "handlePdfFormSubmit(event)" },
+        html: { target: "_blank", onsubmit: "handlePdfFormSubmit(event)", data: { turbo: false } },
         class: "bg-gray-100 p-6 rounded-lg shadow-md max-w-lg mx-auto space-y-4") do |f| %>
-      <fieldset class="flex gap-6">
+      <fieldset class="flex flex-wrap gap-x-6 gap-y-2">
         <legend class="block text-sm font-medium text-gray-700 mb-1">Documento</legend>
         <label class="flex items-center gap-2 text-sm text-gray-700">
           <%= radio_button_tag :annex, "e", params[:annex] != "b", onchange: "toggleAnnexPeriod()" %>
@@ -19,7 +19,7 @@
         </label>
       </fieldset>
 
-      <div class="grid grid-cols-[1fr_auto_1fr] gap-4 items-end">
+      <div id="partner-search-fields" class="grid grid-cols-[1fr_auto_1fr] gap-4 items-end">
         <div>
           <%= f.label :registry_certificate, "Certificado de Registro", class: "block text-sm font-medium text-gray-700" %>
           <%= f.text_field :registry_certificate, class: "form-input w-full mt-1 p-2 border rounded-md bg-gray-200 text-gray-700", placeholder: "Ex: 66098" %>
@@ -35,7 +35,7 @@
         </div>
       </div>
       
-      <p class="text-xs text-gray-500 italic">* Preencha um dos campos acima para buscar o sócio</p>
+      <p id="partner-search-hint" class="text-xs text-gray-500 italic">* Preencha um dos campos acima para buscar o sócio</p>
 
       <div id="annex-period-fields" class="space-y-4">
       <div>
@@ -50,7 +50,7 @@
       </div>
 
       <div class="mt-6 flex justify-between items-center">
-        <%= f.submit "Filtrar e gerar PDF", class: "bg-red-600 text-white px-6 py-3 rounded-md shadow-md hover:bg-red-700 transition" %>
+        <%= f.submit "Filtrar e gerar PDF", class: "bg-red-600 text-white px-6 py-3 rounded-md shadow-md hover:bg-red-700 transition", data: { disable_with: false } %>
         <%= link_to 'Voltar', root_path, class: "text-red-600 hover:bg-red-100 px-6 py-3 border border-red-600 rounded-md text-center ml-4 transition-all" %>
       </div>
     <% end %>
@@ -59,32 +59,34 @@
 
 <script>
   function toggleAnnexPeriod() {
-    const annexB = document.querySelector('input[name="annex"]:checked').value === 'b';
+    const isB = document.querySelector('input[name="annex"]:checked').value === 'b';
     const period = document.getElementById('annex-period-fields');
-    period.classList.toggle('hidden', annexB);
-    period.querySelectorAll('select').forEach((select) => { select.disabled = annexB; });
+
+    period.classList.toggle('hidden', isB);
+    period.querySelectorAll('select').forEach((select) => { select.disabled = isB; });
   }
 
   toggleAnnexPeriod();
 
   function handlePdfFormSubmit(event) {
+    const annex = document.querySelector('input[name="annex"]:checked').value;
+
     // Validate that at least one search field is filled
     const registryCertificate = document.querySelector('input[name="registry_certificate"]').value;
     const filiationNumber = document.querySelector('input[name="filiation_number"]').value;
-    
+
     if (!registryCertificate && !filiationNumber) {
       event.preventDefault();
       alert('Por favor, preencha o Certificado de Registro ou o Número de Filiação');
       return false;
     }
-    
+
     // Let the form submit normally (opens PDF in new tab)
     // Then refresh current page after a short delay
     setTimeout(() => {
-      const annex = document.querySelector('input[name="annex"]:checked').value;
       window.location.href = '<%= filter_events_path %>?annex=' + annex;
     }, 1000);
-    
+
     return true;
   }
 </script>
